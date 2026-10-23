@@ -1,3 +1,5 @@
+import { recentProjects, recentTimeline } from './recent-projects';
+
 export interface SiteConfig {
   site: SiteInfo;
   profile: Profile;
@@ -146,7 +148,7 @@ export const sourceData: SiteConfig = {
     headline: "把想法做成能运行、能验证的项目",
     positioning: "我使用 Java、Python 与现代开发工具，把产品想法推进为可以运行、测试和持续迭代的项目。",
     intro:
-      "这里收录轻·棋局、轻灵和轻青三项代表作品，展示我在产品设计、功能实现、调试测试和线上迭代中的实践。",
+      "这里收录轻·棋局、StudyLoop、Voling 日记、Qling 出海智察、轻灵和轻青，记录我在 AI 应用、移动端产品、调试测试和线上迭代中的实践。",
     location: "河南郑州",
     email: {
       user: "2293822701",
@@ -156,6 +158,7 @@ export const sourceData: SiteConfig = {
     currentFocus: [
       "Java、C 与 Python",
       "AI Agent 开发与验证",
+      "Flutter 移动端与微信小程序实践",
       "可运行项目与技术复盘"
     ],
     strengths: [
@@ -183,7 +186,7 @@ export const sourceData: SiteConfig = {
       summary:
         "基于 Java 的三棋 Web 平台（中国象棋 / 五子棋 / 围棋），覆盖在线双人对战、房间重开机制、人机对弈、残局练习与复盘分析，通过 Cloudflare Worker 前门 + Java 源站部署到 xiangqiarena.com。",
       problem: "把传统棋类玩法、规则校验、AI 对战和在线体验收束到同一个可持续迭代的 Java Web 项目里，同时覆盖多种棋类。",
-      outcome: "持续完成需求梳理、Java 服务调试、浏览器流程验证与线上迭代；支持象棋/五子棋双人对战、再来一局机制与引擎深度接入。",
+      outcome: "持续完善象棋/五子棋双人对战、房间重开与引擎接入；9 月公开提交修复五子棋渲染，并对齐移动端导航、观战与在线流程。",
       highlights: [
         "中国象棋 / 五子棋 / 围棋统一站点结构",
         "在线双人对战（房间邀请与重开机制）与人机对弈",
@@ -196,7 +199,7 @@ export const sourceData: SiteConfig = {
       githubUrl: "https://github.com/Zzy-min/Chinese-chess",
       demoUrl: "https://www.xiangqiarena.com/",
       featured: true,
-      updatedAt: "2026-08-23",
+      updatedAt: "2026-09-27",
       status: "持续迭代"
       ,
       role: "我负责项目发起、需求梳理、Java 服务调试、部署与跨端验收。",
@@ -350,7 +353,7 @@ export const sourceData: SiteConfig = {
         "支持 SWE-bench 评测闭环与降级验证",
         "Claude Code 风格流式 TUI 界面与实时 token 预算同步"
       ],
-      featuredOrder: 2,
+      featuredOrder: 5,
       stack: ["AI Agent", "CLI/TUI", "本地工作流", "测试验证"],
       githubUrl: "https://github.com/Zzy-min/qling",
       demoUrl: "https://github.com/Zzy-min/qling",
@@ -393,7 +396,7 @@ export const sourceData: SiteConfig = {
         "凭据加密与自定义端点安全校验",
         "React Web 与 Flutter / Windows 跨端真实验收"
       ],
-      featuredOrder: 3,
+      featuredOrder: 6,
       stack: ["Python", "AI Agent", "模型路由", "接口验证"],
       githubUrl: "https://github.com/Zzy-min/qingqing",
       demoUrl: "https://github.com/Zzy-min/qingqing",
@@ -422,7 +425,8 @@ export const sourceData: SiteConfig = {
         { label: "提交记录", description: "后端、Web 与 Flutter 验证", url: "https://github.com/Zzy-min/qingqing/commits/main/", kind: "commit" },
         { label: "项目文档", description: "模型路由与跨端结构说明", url: "https://github.com/Zzy-min/qingqing#readme", kind: "document" }
       ]
-    }
+    },
+    ...recentProjects
   ],
   posts: [
     ...latestCsdnPosts,
@@ -577,6 +581,7 @@ export const sourceData: SiteConfig = {
     }
   ],
   timeline: [
+    ...recentTimeline,
     {
       date: "2026-07-24",
       title: "开始整理 MySQL 学习笔记系列",

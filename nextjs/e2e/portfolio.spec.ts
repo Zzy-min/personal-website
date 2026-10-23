@@ -13,7 +13,7 @@ const test = base.extend<{ consoleErrors: string[] }>({
 test('首页可进入三个证据案例且没有横向滚动', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: '下载 PDF 简历' })).toBeVisible();
-  for (const slug of ['xiangqi-arena', 'qling', 'qingqing']) {
+  for (const slug of ['xiangqi-arena', 'studyloop', 'voling']) {
     const link = page.locator(`a[href="/projects/${slug}"]`).first();
     await expect(link).toBeVisible();
     await link.click();
@@ -28,6 +28,19 @@ test('项目外链使用安全属性', async ({ page }) => {
   for (const link of await page.locator('a[target="_blank"]').all()) {
     await expect(link).toHaveAttribute('rel', /noreferrer/);
   }
+});
+
+test('新案例可直达且证据完整、没有空章节或横向滚动', async ({ page }, testInfo) => {
+  for (const [slug, title] of [['studyloop', 'StudyLoop'], ['voling', 'Voling 日记'], ['qling-crossborder-insight', 'Qling 出海智察']]) {
+    await page.goto(`/projects/${slug}/`);
+    await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '验证证据' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '系统架构' })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await page.screenshot({ path: `output/update-20261001/${testInfo.project.name}-${slug}.png`, fullPage: true });
+  }
+  await page.goto('/');
+  await page.screenshot({ path: `output/update-20261001/${testInfo.project.name}-home.png`, fullPage: true });
 });
 
 test('博客支持搜索、空状态与站内摘要', async ({ page }) => {

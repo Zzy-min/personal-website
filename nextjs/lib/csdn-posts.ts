@@ -15,6 +15,14 @@ const article = (
 });
 
 export const latestCsdnPosts = [
+  article(
+    "DeepSeek Harness 实践指南：从安装到自写插件，吃透「一切皆插件」",
+    "从安装与工作区配置入手，比较四种运行模式，再实践 Cordis 插件树与自定义工具开发。",
+    "2026-08-20",
+    "163927453",
+    ["DeepSeek", "AI Agent", "插件开发"],
+    true,
+  ),
   {
     ...article(
       "MySQL 学习笔记 01：从概念到约束，搭好库表骨架",

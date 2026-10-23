@@ -3,11 +3,11 @@ import type { Post } from "@/lib/content/source";
 export const onsiteSummaries: Post[] = [
   {
     slug: "deepseek-harness-guide",
-    title: "DeepSeek Harness 实践完全指南：从安装到自写插件，吃透「一切皆插件」",
+    title: "DeepSeek Harness 实践指南：从安装到自写插件，吃透「一切皆插件」",
     summary: "面向动手党的 DeepSeek Harness 教程：一键启动、工作区与权限、四种模式选型、Cordis 插件树与模型工具实战。",
     publishedAt: "2026-08-20",
     tags: ["DeepSeek", "Agent", "TypeScript", "插件开发"],
-    sourceUrl: "https://blog.csdn.net/Zzydzyg0618",
+    sourceUrl: "https://blog.csdn.net/Zzydzyg0618/article/details/163927453",
     featured: true,
     takeaways: [
       "DeepSeek Harness 核心是一套可组合、可替换、可审计的 Agent 运行时",

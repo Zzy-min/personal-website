@@ -20,7 +20,7 @@ test('featured project copy reflects the current XiangqiArena direction', () => 
 test('homepage metrics match the currently public evidence counts', () => {
   expect(siteData.metrics).toEqual([
     { label: '博客文章', value: String(siteData.posts.length), key: 'posts' },
-    { label: '我的项目', value: '3' },
+    { label: '我的项目', value: '6' },
     { label: '掌握语言', value: '3' }
   ]);
 });
@@ -57,25 +57,30 @@ test('the current website project only points to the official domain', () => {
   expect(currentWebsite?.demoUrl).toBe('https://qling.it.com');
 });
 
-test('latest CSDN article is included with its public metadata', () => {
+test('CSDN articles have unique source links and preserve public metadata', () => {
   const externalPosts = siteData.posts.filter((post) => !post.slug);
-  expect(externalPosts).toHaveLength(48);
-  expect(new Set(externalPosts.map((post) => post.sourceUrl)).size).toBe(48);
-  expect(externalPosts[0]).toMatchObject({
-    title: 'MySQL 学习笔记 01：从概念到约束，搭好库表骨架',
+  expect(new Set(externalPosts.map((post) => post.sourceUrl)).size).toBe(externalPosts.length);
+  expect(siteData.posts.find((post) => post.sourceUrl.endsWith('/163161740'))).toMatchObject({
     publishedAt: '2026-07-24',
-    sourceUrl: 'https://blog.csdn.net/Zzydzyg0618/article/details/163161740'
+    slug: 'mysql-stage-one',
+  });
+  expect(externalPosts[0]).toMatchObject({
+    title: '网络基础一次理清：IP、端口、套接字与 TCP/UDP',
+    publishedAt: '2026-07-23',
+    sourceUrl: 'https://blog.csdn.net/Zzydzyg0618/article/details/163137819'
   });
 });
 
-test('the three flagship projects describe my concrete responsibilities and validation work', () => {
+test('all featured projects describe responsibilities and link to evidence', () => {
   const featuredProjects = siteData.projects
     .filter((project) => project.featured)
-    .sort((left, right) => (left.featuredOrder ?? 99) - (right.featuredOrder ?? 99))
-    .slice(0, 3);
+    .sort((left, right) => (left.featuredOrder ?? 99) - (right.featuredOrder ?? 99));
 
   expect(featuredProjects.map((project) => project.title)).toEqual([
     '轻·棋局 XiangqiArena',
+    'StudyLoop',
+    'Voling 日记',
+    'Qling 出海智察',
     '轻灵 Qling',
     '轻青 Qingqing'
   ]);
@@ -85,6 +90,12 @@ test('the three flagship projects describe my concrete responsibilities and vali
     expect(project.role).toMatch(/^我负责/);
     expect(project.verification.length).toBeGreaterThanOrEqual(2);
   });
+});
+
+test('the Harness summary links to its original and appears only once', () => {
+  const matches = siteData.posts.filter((post) => post.sourceUrl.endsWith('/163927453'));
+  expect(matches).toHaveLength(1);
+  expect(matches[0].slug).toBe('deepseek-harness-guide');
 });
 
 test('recent timeline entries distinguish claims from verifiable evidence', () => {
