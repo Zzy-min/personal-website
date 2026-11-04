@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { siteData } from "@/lib/data";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -19,8 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectCasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = siteData.projects.find((item) => item.slug === slug);
+  const orderedCases = siteData.projects
+    .filter((item) => item.slug)
+    .sort((left, right) => (left.featuredOrder ?? 99) - (right.featuredOrder ?? 99));
+  const currentIndex = orderedCases.findIndex((item) => item.slug === slug);
+  const project = currentIndex >= 0 ? orderedCases[currentIndex] : siteData.projects.find((item) => item.slug === slug);
   if (!project) notFound();
+
+  const prevProject = currentIndex > 0 ? orderedCases[currentIndex - 1] : null;
+  const nextProject = currentIndex >= 0 && currentIndex < orderedCases.length - 1 ? orderedCases[currentIndex + 1] : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -37,11 +45,33 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
     <article className="mx-auto min-h-screen max-w-6xl px-4 py-14">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} type="application/ld+json" />
       <header className="case-masthead">
+        <div className="mb-5">
+          <SiteLink href="/projects" className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-zinc-600 hover:text-[#285943]">
+            ← 返回全部项目
+          </SiteLink>
+        </div>
         <div className="flex flex-wrap items-center gap-3">
+          {project.tier && (
+            <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-3 py-1 font-mono text-xs font-semibold text-[#285943]">
+              {project.tier}
+            </span>
+          )}
           <Badge>{project.status}</Badge>
           <span className="font-mono text-sm font-semibold text-zinc-600">最近更新 {project.updatedAt}</span>
         </div>
         <h1 className="mt-5 max-w-5xl text-[clamp(2.7rem,7vw,5.7rem)] font-bold leading-[1.02] tracking-tight text-zinc-950">{project.title}</h1>
+        {project.deliverables && project.deliverables.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} 关键交付物`}>
+            {project.deliverables.map((badge) => (
+              <li
+                key={badge}
+                className="rounded-md border border-amber-900/20 bg-[#fbf7f0] px-3 py-1 font-mono text-xs font-medium text-[#7c5826]"
+              >
+                {badge}
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="mt-6 max-w-3xl text-xl leading-9 text-zinc-700">{project.summary}</p>
         <div className="mt-8 flex flex-wrap gap-3.5">
           <Button href={project.demoUrl} external>打开项目</Button>
@@ -118,6 +148,28 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
           <Button href={project.demoUrl} external variant="secondary">打开项目</Button>
           <Button href="/resume" variant="secondary">查看简历</Button>
         </div>
+        {(prevProject || nextProject) && (
+          <nav aria-label="相邻案例导航" className="mt-10 grid gap-4 border-t border-zinc-200 pt-8 sm:grid-cols-2">
+            {prevProject ? (
+              <SiteLink
+                href={`/projects/${prevProject.slug}`}
+                className="group rounded-xl border border-zinc-200 bg-white p-5 transition-all hover:border-[#285943]/40 hover:shadow-subtle"
+              >
+                <div className="font-mono text-xs uppercase tracking-wider text-zinc-500">← 上一个案例</div>
+                <div className="mt-1.5 text-lg font-bold text-zinc-950 group-hover:text-[#285943]">{prevProject.title}</div>
+              </SiteLink>
+            ) : <div />}
+            {nextProject ? (
+              <SiteLink
+                href={`/projects/${nextProject.slug}`}
+                className="group rounded-xl border border-zinc-200 bg-white p-5 text-right transition-all hover:border-[#285943]/40 hover:shadow-subtle"
+              >
+                <div className="font-mono text-xs uppercase tracking-wider text-zinc-500">下一个案例 →</div>
+                <div className="mt-1.5 text-lg font-bold text-zinc-950 group-hover:text-[#285943]">{nextProject.title}</div>
+              </SiteLink>
+            ) : <div />}
+          </nav>
+        )}
       </CaseSection>
     </article>
   );

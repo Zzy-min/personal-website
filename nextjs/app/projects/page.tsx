@@ -39,18 +39,52 @@ export default function ProjectsPage() {
           <Badge>我的项目</Badge>
           <h1>我把想法做成可以运行的项目</h1>
           <p>
-            我会介绍每个项目解决的问题、我承担的工作，以及目前已经完成的功能和验证。
+            按「核心代表作 → 重点开源维护 → 线上生产与多端工程」三级优先级排列，集中展示每个项目解决的真实问题、个人负责边界及公开验证证据。
           </p>
         </div>
 
-        <div className="mt-12 space-y-8">
-          {featuredProjects.map((project) => (
+        <nav
+          aria-label="代表作快速跳转"
+          className="mt-8 grid gap-3 rounded-2xl border border-zinc-200 bg-white/90 p-4 shadow-subtle sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {featuredProjects.map((project, index) => (
+            <a
+              key={project.slug ?? project.title}
+              href={`#case-${project.slug ?? index}`}
+              className="group flex items-center justify-between rounded-xl border border-zinc-200/80 bg-[#fafaf8] px-4 py-3 transition-all hover:border-[#285943]/40 hover:bg-[#f3f7f4]"
+            >
+              <div className="min-w-0 pr-2">
+                <div className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#285943]">
+                  {String(index + 1).padStart(2, "0")} · {project.tier ?? "精选案例"}
+                </div>
+                <div className="mt-0.5 truncate font-bold text-zinc-950 group-hover:text-[#285943]">
+                  {project.title}
+                </div>
+              </div>
+              <span className="font-mono text-xs font-bold text-zinc-400 group-hover:text-[#285943]" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-10 space-y-8">
+          {featuredProjects.map((project, index) => (
             <article
+              id={`case-${project.slug ?? index}`}
               key={project.title}
-              className="content-card p-6 md:p-9"
+              className="content-card scroll-mt-24 p-6 md:p-9"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#285943]">
+                    #{String(index + 1).padStart(2, "0")}
+                  </span>
+                  {project.tier && (
+                    <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-3 py-1 font-mono text-xs font-semibold text-[#285943]">
+                      {project.tier}
+                    </span>
+                  )}
                   <Badge>{project.status}</Badge>
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 font-semibold">
                     {project.updatedAt}
@@ -66,7 +100,28 @@ export default function ProjectsPage() {
               </div>
 
               <h2 className="mt-6 text-3xl font-bold tracking-tight text-zinc-950 md:text-4xl">{project.title}</h2>
+
+              {project.deliverables && project.deliverables.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${project.title} 关键交付凭证`}>
+                  {project.deliverables.map((badge) => (
+                    <li
+                      key={badge}
+                      className="rounded-md border border-amber-900/20 bg-[#fbf7f0] px-2.5 py-0.5 font-mono text-xs font-medium text-[#7c5826]"
+                    >
+                      {badge}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <p className="mt-3.5 text-lg leading-relaxed text-zinc-700">{project.summary}</p>
+
+              {project.role && (
+                <p className="mt-3 rounded-lg border border-zinc-200/80 bg-[#fafaf8] px-4 py-2.5 text-sm font-medium text-zinc-800">
+                  <strong className="font-mono text-xs uppercase tracking-wider text-[#285943] mr-2">ROLE / 职责边界</strong>
+                  {project.role}
+                </p>
+              )}
 
               <div className="mt-7 grid gap-4 md:grid-cols-2">
                 <div className="rounded-card border border-zinc-200 bg-zinc-50/70 p-5 md:p-6 shadow-subtle">

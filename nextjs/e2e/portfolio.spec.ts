@@ -10,10 +10,10 @@ const test = base.extend<{ consoleErrors: string[] }>({
   }, { auto: true }],
 });
 
-test('首页可进入三个证据案例且没有横向滚动', async ({ page }) => {
+test('首页可进入第一与第二梯队代表案例且没有横向滚动', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: '下载 PDF 简历' })).toBeVisible();
-  for (const slug of ['xiangqi-arena', 'studyloop', 'voling']) {
+  for (const slug of ['voling', 'qling', 'codex-router']) {
     const link = page.locator(`a[href="/projects/${slug}"]`).first();
     await expect(link).toBeVisible();
     await link.click();
@@ -30,17 +30,23 @@ test('项目外链使用安全属性', async ({ page }) => {
   }
 });
 
-test('新案例可直达且证据完整、没有空章节或横向滚动', async ({ page }, testInfo) => {
-  for (const [slug, title] of [['studyloop', 'StudyLoop'], ['voling', 'Voling 日记'], ['qling-crossborder-insight', 'Qling 出海智察']]) {
+test('代表作详情页可直达且证据完整、没有横向滚动', async ({ page }, testInfo) => {
+  for (const [slug, title] of [
+    ['voling', 'Voling 日记'],
+    ['qling', '轻灵 Qling CLI'],
+    ['codex-router', 'codex-router'],
+    ['xiangqi-arena', '轻·棋局 XiangqiArena'],
+    ['qling-crossborder-insight', 'Qling 出海智察'],
+    ['studyloop', 'StudyLoop'],
+  ]) {
     await page.goto(`/projects/${slug}/`);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: '验证证据' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: '系统架构' })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    await page.screenshot({ path: `output/update-20261001/${testInfo.project.name}-${slug}.png`, fullPage: true });
+    await page.screenshot({ path: `output/update-20261104/${testInfo.project.name}-${slug}.png`, fullPage: true });
   }
   await page.goto('/');
-  await page.screenshot({ path: `output/update-20261001/${testInfo.project.name}-home.png`, fullPage: true });
+  await page.screenshot({ path: `output/update-20261104/${testInfo.project.name}-home.png`, fullPage: true });
 });
 
 test('博客支持搜索、空状态与站内摘要', async ({ page }) => {

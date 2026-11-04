@@ -8,20 +8,27 @@ import { siteData } from './data.ts';
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
 
-test('featured project copy reflects the current XiangqiArena direction', () => {
-  const primaryProject = siteData.projects[0];
+test('featured project copy reflects the current priority ordering and XiangqiArena case', () => {
+  const featured = siteData.projects
+    .filter((project) => project.featured)
+    .sort((left, right) => (left.featuredOrder ?? 99) - (right.featuredOrder ?? 99));
 
-  expect(primaryProject.title).toMatch(/XiangqiArena|三棋/);
-  expect(primaryProject.summary).toMatch(/象棋|五子棋/);
-  expect(primaryProject.githubUrl).toBe('https://github.com/Zzy-min/Chinese-chess');
-  expect(primaryProject.demoUrl).toBe('https://www.xiangqiarena.com/');
+  expect(featured[0].title).toBe('Voling 日记');
+  expect(featured[0].githubUrl).toBe('https://github.com/Zzy-min/voonie');
+
+  const xiangqi = featured.find((project) => project.slug === 'xiangqi-arena');
+  expect(xiangqi).toBeDefined();
+  expect(xiangqi.title).toMatch(/XiangqiArena|三棋/);
+  expect(xiangqi.summary).toMatch(/象棋|五子棋/);
+  expect(xiangqi.githubUrl).toBe('https://github.com/Zzy-min/Chinese-chess');
+  expect(xiangqi.demoUrl).toBe('https://www.xiangqiarena.com/');
 });
 
 test('homepage metrics match the currently public evidence counts', () => {
   expect(siteData.metrics).toEqual([
     { label: '博客文章', value: String(siteData.posts.length), key: 'posts' },
     { label: '我的项目', value: '6' },
-    { label: '掌握语言', value: '3' }
+    { label: '掌握语言', value: '4' }
   ]);
 });
 
@@ -39,7 +46,7 @@ test('recruiter-facing profile keeps the honest skill boundary and current conta
     domain: 'qq.com'
   });
   expect(siteData.profile.additionalEmails).toEqual(['zzy19812007@gmail.com']);
-  expect(siteData.profile.skills).toEqual(['Java', 'C', 'Python', 'AI Agent 开发', '调试与测试']);
+  expect(siteData.profile.skills).toEqual(['TypeScript', 'Java', 'Python', 'C', 'AI Agent 开发', '调试与测试']);
   expect(siteData.site.resume).toBe('/张子阳-AI-Agent实习生-20260725-v3.pdf');
   expect(siteData.site.domain).toBe('https://qling.it.com');
   expect(siteData.navigation).toEqual([
@@ -71,19 +78,20 @@ test('CSDN articles have unique source links and preserve public metadata', () =
   });
 });
 
-test('all featured projects describe responsibilities and link to evidence', () => {
+test('all featured projects describe responsibilities, follow priority order, and exclude qingqing', () => {
   const featuredProjects = siteData.projects
     .filter((project) => project.featured)
     .sort((left, right) => (left.featuredOrder ?? 99) - (right.featuredOrder ?? 99));
 
   expect(featuredProjects.map((project) => project.title)).toEqual([
-    '轻·棋局 XiangqiArena',
-    'StudyLoop',
     'Voling 日记',
+    '轻灵 Qling CLI',
+    'codex-router',
+    '轻·棋局 XiangqiArena',
     'Qling 出海智察',
-    '轻灵 Qling',
-    '轻青 Qingqing'
+    'StudyLoop'
   ]);
+  expect(siteData.projects.some((project) => project.slug === 'qingqing' || project.title.includes('轻青'))).toBe(false);
   featuredProjects.forEach((project) => {
     expect(project.outcome.length).toBeGreaterThan(30);
     expect(project.slug).toMatch(/^[a-z0-9-]+$/);
@@ -98,14 +106,15 @@ test('the Harness summary links to its original and appears only once', () => {
   expect(matches[0].slug).toBe('deepseek-harness-guide');
 });
 
-test('recent timeline entries distinguish claims from verifiable evidence', () => {
+test('recent timeline entries distinguish claims from verifiable evidence and exclude qingqing', () => {
   const recentEntries = siteData.timeline.filter((item) => item.date >= '2026-07-01');
 
   expect(recentEntries.length).toBeGreaterThanOrEqual(4);
+  expect(siteData.timeline.some((item) => item.title.includes('轻青') || item.sourceUrl?.includes('qingqing'))).toBe(false);
   recentEntries.forEach((item) => {
     expect(item.evidence).toBeTruthy();
     expect(item.sourceUrl).toMatch(
-      /^https:\/\/(github\.com\/Zzy-min\/|blog\.csdn\.net\/Zzydzyg0618\/)/,
+      /^https:\/\/(github\.com\/(Zzy-min|duolahypercho|microsoft)\/|blog\.csdn\.net\/Zzydzyg0618\/)/,
     );
   });
 });

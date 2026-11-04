@@ -14,7 +14,7 @@ export const onsiteSummaries: Post[] = [
       "通过 Cordis 插件树实现工具、上下文和能力的模块化解耦",
       "编写模型可见的自定义工具插件，并完成上下文挂载与排错验证"
     ],
-    relatedProjectSlugs: ["qling", "qingqing"],
+    relatedProjectSlugs: ["qling", "codex-router"],
     sections: [
       { heading: "背景与定位", body: "DeepSeek Harness 不是又一个聊天写代码成品，而是一套面向工程师的可组合 Agent 运行时。" },
       { heading: "一切皆插件", body: "从安装配置、模式选型到实战编写 defineTool，带你把「一切皆插件」落到真实可运行的代码。" }

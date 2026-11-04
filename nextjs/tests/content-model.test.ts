@@ -12,16 +12,20 @@ describe('portfolio content model', () => {
   it('uses unique slugs and valid evidence links for representative projects', () => {
     const slugs = featured.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(featured.length);
+    expect(slugs).not.toContain('qingqing');
     for (const project of featured) {
       expect(project.slug).toMatch(/^[a-z0-9-]+$/);
       expect(project.verification?.length).toBeGreaterThanOrEqual(2);
       expect(project.contributions?.length).toBeGreaterThanOrEqual(2);
       expect(project.aiContribution?.owned.length).toBeGreaterThanOrEqual(1);
       if (project.architecture) expect(project.architecture.alt.trim()).not.toBe('');
-      // Original cases include visual evidence; newer cases may link public documents.
-      if (['xiangqi-arena', 'qling', 'qingqing'].includes(project.slug!)) {
+      if (['xiangqi-arena', 'qling'].includes(project.slug!)) {
         expect(project.challenges?.length).toBeGreaterThanOrEqual(1);
         expect(project.screenshots?.length).toBeGreaterThanOrEqual(1);
+      }
+      if (['voling', 'codex-router'].includes(project.slug!)) {
+        expect(project.challenges?.length).toBeGreaterThanOrEqual(1);
+        expect(project.architecture?.image).toMatch(/^\/projects\//);
       }
       for (const screenshot of project.screenshots ?? []) {
         expect(screenshot.src).toMatch(/^\/projects\//);
@@ -42,6 +46,7 @@ describe('portfolio content model', () => {
       expect(post.takeaways?.length).toBeGreaterThanOrEqual(3);
       expect(post.sections?.length).toBeGreaterThanOrEqual(2);
       expect(() => new URL(post.sourceUrl)).not.toThrow();
+      expect(post.relatedProjectSlugs ?? []).not.toContain('qingqing');
     }
   });
 });

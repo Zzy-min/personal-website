@@ -12,21 +12,25 @@ describe('SEO endpoints', () => {
     expect(robots().sitemap).toBe('https://qling.it.com/sitemap.xml');
   });
 
-  it('includes every primary route and representative project', () => {
+  it('includes every primary route and representative project and excludes qingqing', () => {
     const urls = sitemap().map((entry) => entry.url);
     for (const route of [
       '/',
       '/about/',
       '/projects/',
-      '/projects/xiangqi-arena/',
+      '/projects/voling/',
       '/projects/qling/',
-      '/projects/qingqing/',
+      '/projects/codex-router/',
+      '/projects/xiangqi-arena/',
+      '/projects/qling-crossborder-insight/',
+      '/projects/studyloop/',
       '/blog/',
       '/timeline/',
       '/resume/',
     ]) {
       expect(urls).toContain(`https://qling.it.com${route}`);
     }
+    expect(urls).not.toContain('https://qling.it.com/projects/qingqing/');
   });
 
   it('provides an installable site manifest', () => {

@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d"><title id="t">轻灵 Agent Loop 架构</title><desc id="d">终端输入经过 Pipeline、模型和工具循环，并写入分层记忆</desc><rect width="1200" height="520" fill="#f4f1e8"/><g font-family="Microsoft YaHei,sans-serif" text-anchor="middle"><g fill="#fffdf7" stroke="#285943" stroke-width="3"><rect x="55" y="190" width="190" height="120" rx="12"/><rect x="305" y="190" width="190" height="120" rx="12"/><rect x="555" y="190" width="190" height="120" rx="12"/><rect x="805" y="80" width="330" height="120" rx="12"/><rect x="805" y="320" width="330" height="120" rx="12"/></g><g fill="#1f2923" font-size="25"><text x="150" y="245">流式 TUI</text><text x="400" y="245">Pipeline</text><text x="650" y="245">Agent Loop</text><text x="970" y="135">7 种本地工具</text><text x="970" y="375">工作 / 长期 / 梦境记忆</text></g><g stroke="#285943" stroke-width="5"><path d="M245 250h60M495 250h60M745 250h35l25-110M745 250h35l25 130"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+  <title id="t">轻灵 Qling CLI 架构</title>
+  <desc id="d">终端输入经过 Pipeline、Agent Loop、MCP 工具白名单网关，并写入三层记忆与 Checkpoint 断点快照</desc>
+  <rect width="1200" height="520" fill="#f4f1e8"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="60" y="52" fill="#285943" font-size="18" font-weight="700" letter-spacing="3">QLING CLI · 终端编码 AGENT 与 MCP 白名单治理架构 (npm &amp; WinGet)</text>
+    <line x1="60" y1="68" x2="1140" y2="68" stroke="#d5d1c5" stroke-width="1.5"/>
+
+    <g text-anchor="middle">
+      <rect x="55" y="185" width="205" height="145" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="3"/>
+      <text x="157" y="242" fill="#1f2923" font-size="23" font-weight="700">流式 TUI 终端</text>
+      <text x="157" y="274" fill="#52525b" font-size="15">Token 预算实时监控</text>
+      <text x="157" y="302" fill="#285943" font-size="13" font-family="Consolas, monospace">winget install Zzy-min.qling</text>
+
+      <rect x="315" y="185" width="205" height="145" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="3"/>
+      <text x="417" y="242" fill="#1f2923" font-size="23" font-weight="700">Pipeline 钩子</text>
+      <text x="417" y="274" fill="#52525b" font-size="15">上下文组装 · 安全审计</text>
+      <text x="417" y="302" fill="#285943" font-size="13" font-family="Consolas, monospace">Hooks &amp; Verification</text>
+
+      <rect x="575" y="185" width="215" height="145" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="3"/>
+      <text x="682" y="242" fill="#1f2923" font-size="23" font-weight="700">Agent Loop</text>
+      <text x="682" y="274" fill="#52525b" font-size="15">Durable Missions</text>
+      <text x="682" y="302" fill="#285943" font-size="13" font-family="Consolas, monospace">Checkpoint / Resume</text>
+
+      <rect x="850" y="100" width="295" height="140" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="2.5"/>
+      <text x="997" y="152" fill="#1f2923" font-size="21" font-weight="700">MCP 白名单 &amp; 7 种本地工具</text>
+      <text x="997" y="184" fill="#52525b" font-size="15">bash / edit / planner / MCP 网关</text>
+      <text x="997" y="212" fill="#285943" font-size="13" font-family="Consolas, monospace">Tool Whitelist Governance</text>
+
+      <rect x="850" y="280" width="295" height="140" rx="14" fill="#fffdf7" stroke="#b28a55" stroke-width="2.5"/>
+      <text x="997" y="332" fill="#1f2923" font-size="21" font-weight="700">三层记忆 &amp; 原子状态快照</text>
+      <text x="997" y="364" fill="#52525b" font-size="15">工作记忆 / 长期记忆 / 自动整理</text>
+      <text x="997" y="392" fill="#8a6838" font-size="13" font-family="Consolas, monospace">Atomic Session Persistence</text>
+    </g>
+
+    <g stroke="#285943" stroke-width="4" fill="none">
+      <path d="M260 257h55"/>
+      <path d="M520 257h55"/>
+      <path d="M790 235h30v-65h30"/>
+      <path d="M790 280h30v70h30"/>
+    </g>
+  </g>
+</svg>

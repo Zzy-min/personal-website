@@ -46,6 +46,8 @@ export interface Metric {
 export interface Project {
   slug?: string;
   title: string;
+  tier?: string;
+  deliverables?: string[];
   summary: string;
   problem: string;
   outcome: string;
@@ -146,9 +148,9 @@ export const sourceData: SiteConfig = {
     name: "张子阳",
     role: "软件工程学生 / AI 应用开发者",
     headline: "把想法做成能运行、能验证的项目",
-    positioning: "我使用 Java、Python 与现代开发工具，把产品想法推进为可以运行、测试和持续迭代的项目。",
+    positioning: "专注 AI Agent 工具链、多模型路由网关与全栈应用交付，用 TypeScript、Java 与 Python 把产品想法推进为可运行、可测试、可持续迭代的真实工程。",
     intro:
-      "这里收录轻·棋局、StudyLoop、Voling 日记、Qling 出海智察、轻灵和轻青，记录我在 AI 应用、移动端产品、调试测试和线上迭代中的实践。",
+      "这里集中呈现我的代表项目（Voling 日记、轻灵 Qling CLI）、重点参与维护的开源网关（codex-router）以及线上生产系统与跨端工程（轻·棋局 XiangqiArena、Qling 出海智察、StudyLoop），每一项均附带公开源码、架构链路与真实验收证据。",
     location: "河南郑州",
     email: {
       user: "2293822701",
@@ -156,74 +158,154 @@ export const sourceData: SiteConfig = {
     },
     additionalEmails: ["zzy19812007@gmail.com"],
     currentFocus: [
-      "Java、C 与 Python",
-      "AI Agent 开发与验证",
-      "Flutter 移动端与微信小程序实践",
-      "可运行项目与技术复盘"
+      "AI Agent 终端工具链与本地优先（Local-First）状态机",
+      "多模型 OAuth 2.0 PKCE 认证与流式协议网关（codex-router）",
+      "证据契约校验（Citation Contract）与自动化回归门禁",
+      "TypeScript / Java / Python / Flutter 跨端全栈工程"
     ],
     strengths: [
-      "先定义需求与验收标准，再推进实现与验证",
-      "通过日志、构建、测试和真实页面检查结果，而不是只接受代码生成",
-      "用提交记录、测试结果和线上页面持续验证成果"
+      "先定义需求边界、数据契约与验收门禁，再推进编码实现与跨端联调",
+      "通过会话锁、幂等校验、原子回滚和自动化评测解决并发与模型幻觉风险",
+      "坚持用公开仓库提交、包管理器分发（npm / WinGet）和线上真实站点交付结果"
     ],
     skills: [
+      "TypeScript",
       "Java",
-      "C",
       "Python",
+      "C",
       "AI Agent 开发",
       "调试与测试"
     ]
   },
   metrics: [
     { label: "博客文章", value: "48", key: "posts" },
-    { label: "我的项目", value: "3" },
-    { label: "掌握语言", value: "3" }
+    { label: "我的项目", value: "6" },
+    { label: "掌握语言", value: "4" }
   ],
   projects: [
+    ...recentProjects,
+    {
+      slug: "qling",
+      title: "轻灵 Qling CLI",
+      tier: "第一梯队 · 核心代表作",
+      deliverables: ["npm @qlingzzy/qling", "WinGet 官方源 Zzy-min.qling", "MCP 白名单治理"],
+      summary:
+        "基于 TypeScript / Node.js 构建的本地优先终端编码 Agent（已发布至 npm 并合入微软官方 WinGet 软件源）。支持 MCP 网关工具白名单治理、Durable Missions 持久任务、Checkpoint/Resume 断点恢复、三层记忆系统与流式 TUI。",
+      problem:
+        "通用终端编码 Agent 往往耦合特定闭源云端，且在执行长周期多步骤编码任务时缺少本地断点恢复、MCP 外部工具权限隔离与确定性验证门禁。",
+      outcome:
+        "我独立完成架构设计、核心运行时研发与跨平台分发，支持 npm 全局安装与微软官方 `winget install Zzy-min.qling` 一键部署，落地 Pipeline 钩子、MCP 白名单治理与可恢复任务状态机。",
+      highlights: [
+        "发布至 npm（@qlingzzy/qling）并正式合入微软官方软件源（winget install Zzy-min.qling，PR #402294）",
+        "支持 Durable Missions 持久任务状态机与 Checkpoint / Resume 任意中断点恢复",
+        "内置 MCP 网关集成与细粒度工具白名单（Tool Whitelist）权限治理，阻断高危越权命令",
+        "三层记忆架构（工作记忆 / 长期记忆 / 自动整理）与原子状态落盘",
+        "Claude Code 风格流式 TUI 交互、7 种核心本地工具与实时 Token 预算监控"
+      ],
+      featuredOrder: 2,
+      stack: ["TypeScript", "Node.js", "AI Agent", "MCP", "CLI/TUI", "WinGet/npm"],
+      githubUrl: "https://github.com/Zzy-min/qling",
+      demoUrl: "https://www.npmjs.com/package/@qlingzzy/qling",
+      featured: true,
+      updatedAt: "2026-10-22",
+      status: "核心代表作 · 已入驻 npm & WinGet",
+      role: "我负责项目发起、Agent 运行时架构、MCP 安全治理、自动化测试与 npm / WinGet 跨平台发布。",
+      contributions: [
+        "设计并实现本地优先的 Agent Loop、Pipeline 钩子体系与三层分层记忆系统",
+        "研发 Durable Missions 持久任务、Checkpoint/Resume 断点恢复与 MCP 工具白名单策略",
+        "构建跨平台 CI 验证门禁，完成 npm 包发布与微软官方 microsoft/winget-pkgs 仓库合入"
+      ],
+      aiContribution: {
+        assisted: ["协助分析局部边缘用例、生成部分 CLI 参数解析与测试脚手架"],
+        owned: ["Agent 状态机架构、安全网关权限边界、断点恢复一致性、真实环境调试与官方源发布验收"]
+      },
+      screenshots: [
+        { src: "/projects/qling/verification.svg", alt: "轻灵项目工程验证记录", caption: "仓库真实采用的测试、构建、恢复门禁与官方包分发验证链。", type: "terminal" }
+      ],
+      architecture: { image: "/projects/qling/architecture.svg", alt: "轻灵 Agent Loop、MCP 工具治理与分层记忆架构图", description: "流式 TUI 进入 Pipeline 和 Agent Loop，经由 MCP 白名单网关调度工具，并将任务检查点与状态按层写入本地记忆。" },
+      challenges: [{
+        problem: "Windows 并发会话、长任务工具调用与中断恢复之间容易出现状态竞争和上下文损坏。",
+        investigation: "通过定向集成测试、临时沙箱目录与中断轨迹回放，定位非原子写入与流式事件乱序导致的恢复失败。",
+        fix: "加固安全网关与 MCP 工具白名单，引入原子写入锁、Checkpoint 快照校验与确定性恢复路径，并纳入 CI 门禁。",
+        result: "构建、定向测试、ci:check 与跨平台包安装（npm / WinGet）形成完整可复查的工程验证链。"
+      }],
+      verification: [
+        { label: "公开源码", description: "TypeScript 核心实现与版本演进记录", url: "https://github.com/Zzy-min/qling", kind: "source" },
+        { label: "npm 官方包", description: "@qlingzzy/qling 公开发布包", url: "https://www.npmjs.com/package/@qlingzzy/qling", kind: "demo" },
+        { label: "WinGet 官方合入", description: "microsoft/winget-pkgs PR #402294 (Zzy-min.qling)", url: "https://github.com/microsoft/winget-pkgs/pull/402294", kind: "commit" },
+        { label: "项目文档", description: "架构设计、MCP 治理与本地工作流说明", url: "https://github.com/Zzy-min/qling#readme", kind: "document" }
+      ]
+    },
     {
       slug: "xiangqi-arena",
       title: "轻·棋局 XiangqiArena",
+      tier: "第三梯队 · 线上与多端工程",
+      deliverables: ["xiangqiarena.com 线上运行", "Java 11 + Undertow", "三棋引擎进程池"],
       summary:
-        "基于 Java 的三棋 Web 平台（中国象棋 / 五子棋 / 围棋），覆盖在线双人对战、房间重开机制、人机对弈、残局练习与复盘分析，通过 Cloudflare Worker 前门 + Java 源站部署到 xiangqiarena.com。",
-      problem: "把传统棋类玩法、规则校验、AI 对战和在线体验收束到同一个可持续迭代的 Java Web 项目里，同时覆盖多种棋类。",
-      outcome: "持续完善象棋/五子棋双人对战、房间重开与引擎接入；9 月公开提交修复五子棋渲染，并对齐移动端导航、观战与在线流程。",
+        "基于 Java 11 + 原生 Undertow HTTP/WebSocket + PostgreSQL 构建的三棋实时对战与 AI 复盘生产级 Web 平台（中国象棋 / 五子棋 / 围棋），通过 Cloudflare Worker/Tunnel 前门部署于 xiangqiarena.com。",
+      problem:
+        "把中国象棋、五子棋与围棋的异构规则校验、低延迟双人房间同步以及高算力本地 AI 引擎（Pikafish / Rapfi / KataGo）收束到同一套高可用 Java 服务中，并兼顾桌面与手机端对局体验。",
+      outcome:
+        "持续稳定运行于 xiangqiarena.com，完成双人实时对战、房间重开、断线重连与三大外部引擎进程池调度；支持走子高亮、将军播报、AI 异步复盘与 390px 移动端抽屉式适配。",
       highlights: [
-        "中国象棋 / 五子棋 / 围棋统一站点结构",
-        "在线双人对战（房间邀请与重开机制）与人机对弈",
-        "外部引擎接入（Pikafish、Rapfi、KataGo）",
-        "Cloudflare Worker 前门 + Java 源站部署路径",
-        "走子路径高亮、将军通知、对局音效与战术播报"
+        "Java 11 + 原生 Undertow 非阻塞 HTTP/WebSocket 服务 + HikariCP/PostgreSQL 持久化",
+        "中国象棋 / 五子棋 / 围棋统一站点结构与独立规则引擎边界",
+        "外部引擎进程池调度与异步任务队列（Pikafish 象棋、Rapfi 五子棋、KataGo 围棋）",
+        "Cloudflare Worker 前门 + Tunnel + Linux VPS 容器化可回滚部署链路",
+        "在线双人对战房间邀请、重开机制、走子路径高亮、战术播报与移动端适配"
       ],
-      featuredOrder: 1,
-      stack: ["Java", "Web 项目", "实时对战", "测试验证"],
+      featuredOrder: 4,
+      stack: ["Java 11", "Undertow", "WebSocket", "PostgreSQL", "Cloudflare", "Engine Pool"],
       githubUrl: "https://github.com/Zzy-min/Chinese-chess",
       demoUrl: "https://www.xiangqiarena.com/",
       featured: true,
       updatedAt: "2026-09-27",
-      status: "持续迭代"
-      ,
-      role: "我负责项目发起、需求梳理、Java 服务调试、部署与跨端验收。",
-      contributions: ["梳理三棋统一站点与房间对战需求", "调试 Java 服务、规则流程和引擎接入", "完成 VPS/Cloudflare 部署与桌面、手机验收"],
+      status: "线上运行 · 持续迭代",
+      role: "我负责项目发起、需求梳理、Java 后端与引擎池研发、Cloudflare/VPS 部署与跨端验收。",
+      contributions: [
+        "设计并实现三棋统一站点、WebSocket 房间状态同步与独立棋规校验服务",
+        "封装 Pikafish / Rapfi / KataGo 引擎进程池与超时取消机制，防止高并发阻塞",
+        "搭建 VPS + Caddy + Cloudflare 生产发布与软链接回滚流程，完成桌面与手机真机验收"
+      ],
       aiContribution: {
-        assisted: ["辅助生成局部实现草案、测试建议和排查假设"],
-        owned: ["需求取舍、架构选择、问题复现、代码审查、部署与最终验收"]
+        assisted: ["辅助生成局部前端样式草案、测试建议和排查假设"],
+        owned: ["系统架构选型、并发队列治理、问题复现、代码审查、生产部署与最终线上验收"]
       },
       screenshots: [
-        { src: "/projects/xiangqi-arena/home-desktop.png", alt: "轻棋局线上首页桌面端真实截图", caption: "已验收的生产首页，展示三棋入口与主导航。", type: "runtime" },
+        { src: "/projects/xiangqi-arena/home-desktop.png", alt: "轻棋局线上首页桌面端真实截图", caption: "已验收的生产首页（xiangqiarena.com），展示三棋入口与主导航。", type: "runtime" },
         { src: "/projects/xiangqi-arena/home-mobile.png", alt: "轻棋局线上首页手机端真实截图", caption: "390px 手机视口的生产验收记录。", type: "runtime" }
       ],
-      architecture: { image: "/projects/xiangqi-arena/architecture.svg", alt: "轻棋局 Cloudflare 与 Java 服务部署架构图", description: "浏览器通过 Cloudflare Worker 前门访问 Java 源站，规则服务再连接不同棋类引擎。" },
+      architecture: { image: "/projects/xiangqi-arena/architecture.svg", alt: "轻棋局 Cloudflare 与 Java 服务部署架构图", description: "浏览器通过 Cloudflare Worker 前门访问 Java Undertow 源站，规则服务再通过异步队列调度三大棋类引擎。" },
       challenges: [{
-        problem: "公开房间与对手走子在移动端不能稳定刷新。",
-        investigation: "用真实双端房间流程复现，结合请求日志和浏览器状态定位刷新与通知链路。",
-        fix: "收敛房间状态更新路径，并针对移动端棋谱与观战页面补充适配。",
-        result: "桌面与 390px 手机流程完成重复验收，对应提交记录可公开复查。"
+        problem: "公开房间与对手走子在移动端偶发状态不同步，且浏览器频繁请求 AI 时易造成后端引擎队列堆积。",
+        investigation: "用真实双端房间流程复现，结合请求日志与引擎进程句柄定位过期异步任务与刷新通知链路。",
+        fix: "在服务端取消过期异步 AI 推理任务，收敛房间状态广播路径，并针对移动端棋谱与观战页面补充自适应重绘。",
+        result: "桌面与 390px 手机流程完成重复验收，线上服务长期稳定运行，对应提交记录可公开复查。"
       }],
       verification: [
-        { label: "公开源码", description: "持续提交记录与实现代码", url: "https://github.com/Zzy-min/Chinese-chess", kind: "source" },
-        { label: "线上站点", description: "可直接验证主要对局流程", url: "https://www.xiangqiarena.com/", kind: "demo" },
-        { label: "提交记录", description: "移动端与实时对战迭代", url: "https://github.com/Zzy-min/Chinese-chess/commits/main/", kind: "commit" }
+        { label: "公开源码", description: "持续提交记录与 Java 服务端实现代码", url: "https://github.com/Zzy-min/Chinese-chess", kind: "source" },
+        { label: "线上站点", description: "xiangqiarena.com 可直接体验三棋对局流程", url: "https://www.xiangqiarena.com/", kind: "demo" },
+        { label: "提交记录", description: "移动端与实时对战迭代记录", url: "https://github.com/Zzy-min/Chinese-chess/commits/main/", kind: "commit" }
       ]
+    },
+    {
+      title: "轻灵 Trade (qling-trade)",
+      summary:
+        "基于 FastAPI + Next.js + DuckDB 构建的本地优先、规则驱动 A 股与 ETF 信号分析及仓位模拟工作台。",
+      problem: "个人量化分析常受限于零散脚本与不可复现的数据源，缺少兼顾本地高性能列式查询、明确规则回溯与风险边界控制的轻量工作台。",
+      outcome: "实现了基于 DuckDB 的本地行情存储与快速聚合、确定性规则信号扫描、仓位风控模拟与可视化复盘界面。",
+      highlights: [
+        "FastAPI + DuckDB 本地高性能列式数据存储与行情快照查询",
+        "可解释的规则驱动信号生成与历史区间回测",
+        "Next.js 交互式看板、仓位模拟与风险敞口提示"
+      ],
+      featuredOrder: null,
+      stack: ["Python", "FastAPI", "Next.js", "DuckDB", "TypeScript"],
+      githubUrl: "https://github.com/Zzy-min/qling-trade",
+      demoUrl: "https://github.com/Zzy-min/qling-trade",
+      featured: false,
+      updatedAt: "2026-10-12",
+      status: "已开源"
     },
     {
       title: "Agent Skill Publisher",
@@ -258,7 +340,7 @@ export const sourceData: SiteConfig = {
       featuredOrder: null,
       stack: ["Java", "HTML", "CSS", "JavaScript", "UI Refactor"],
       githubUrl: "https://github.com/Zzy-min/Chinese-chess",
-      demoUrl: "https://xiangqi-web.onrender.com/",
+      demoUrl: "https://www.xiangqiarena.com/",
       featured: false,
       updatedAt: "2026-03-12",
       status: "已重构"
@@ -336,97 +418,9 @@ export const sourceData: SiteConfig = {
       githubUrl: "https://github.com/Zzy-min/personal-website",
       demoUrl: "https://qling.it.com",
       featured: false,
-      updatedAt: "2026-04-14",
+      updatedAt: "2026-11-04",
       status: "已上线"
-    },
-    {
-      slug: "qling",
-      title: "轻灵 Qling",
-      summary:
-        "基于 TypeScript 的命令行 AI Agent，集成 DeepSeek API，支持流式 TUI、三层记忆系统、Pipeline 架构、SWE-bench 评测闭环和 7 种内置工具。",
-      problem: "通用 CLI Agent 缺少轻量级、可本地运行的 TypeScript 实现参考，现有方案多依赖 Python 或闭源服务。",
-      outcome: "我负责产品方向、功能取舍、运行调试与测试验证，完成可恢复、可审计、支持自动化评测的本地 Agent 工作台。",
-      highlights: [
-        "7 种内置工具（bash、read、write、todo、skill、planner 等）",
-        "三层记忆系统（工作记忆 / 长期记忆 / 自动梦境）",
-        "Pipeline 架构（hooks、sections、verification 审计）",
-        "支持 SWE-bench 评测闭环与降级验证",
-        "Claude Code 风格流式 TUI 界面与实时 token 预算同步"
-      ],
-      featuredOrder: 5,
-      stack: ["AI Agent", "CLI/TUI", "本地工作流", "测试验证"],
-      githubUrl: "https://github.com/Zzy-min/qling",
-      demoUrl: "https://github.com/Zzy-min/qling",
-      featured: true,
-      updatedAt: "2026-08-22",
-      status: "持续迭代",
-      role: "我负责项目发起、产品方向、运行调试、测试验收与版本迭代。",
-      contributions: ["定义本地优先的 Agent 工作台方向", "推进 Agent Loop、Pipeline 与三层记忆系统", "维护跨平台构建、测试、恢复和安全门禁"],
-      aiContribution: {
-        assisted: ["协助分析实现方案、生成局部代码与测试草案"],
-        owned: ["产品方向、接口约束、风险判断、变更审查、真实运行和回归验证"]
-      },
-      screenshots: [
-        { src: "/projects/qling/verification.svg", alt: "轻灵项目工程验证记录", caption: "没有伪造终端 UI；这里展示仓库真实采用的测试、构建与恢复门禁。", type: "terminal" }
-      ],
-      architecture: { image: "/projects/qling/architecture.svg", alt: "轻灵 Agent Loop、工具与分层记忆架构图", description: "流式 TUI 进入 Pipeline 和 Agent Loop，工具结果与会话状态按层写入记忆。" },
-      challenges: [{
-        problem: "Windows 并发会话、流式输出与恢复状态之间出现顺序和一致性风险。",
-        investigation: "通过定向测试、临时运行目录和失败轨迹区分环境问题与状态机缺陷。",
-        fix: "加固安全网关、原子状态、会话顺序和恢复路径，并把检查纳入 CI 门禁。",
-        result: "构建、定向测试、ci:check 与本地评测形成可重复的验证链。"
-      }],
-      verification: [
-        { label: "公开源码", description: "版本记录与实现代码", url: "https://github.com/Zzy-min/qling", kind: "source" },
-        { label: "提交记录", description: "测试、构建与工作流加固", url: "https://github.com/Zzy-min/qling/commits/main/", kind: "commit" },
-        { label: "项目文档", description: "架构与本地工作流说明", url: "https://github.com/Zzy-min/qling#readme", kind: "document" }
-      ]
-    },
-    {
-      slug: "qingqing",
-      title: "轻青 Qingqing",
-      summary:
-        "从 MiniMax 多模态工作台演进而来的模型通用个人创作 Agent，统一聊天、图片、语音、音乐和视频创作流程，完成 Windows 与 Flutter 跨端验收。",
-      problem: "单一供应商工作台难以承载长期创作，需要统一模型路由、预算审批、凭据安全和跨端体验。",
-      outcome: "我完成产品重定位、Python 后端调试、接口验证与跨端验收，搭建供应商中立的 Agent 运行框架与跨平台 CI 流程。",
-      highlights: [
-        "聊天、图片、语音、音乐和视频统一创作入口",
-        "Agent Run 路由预览、预算审批、执行、重试与取消",
-        "平台额度与 BYOK 组合路由",
-        "凭据加密与自定义端点安全校验",
-        "React Web 与 Flutter / Windows 跨端真实验收"
-      ],
-      featuredOrder: 6,
-      stack: ["Python", "AI Agent", "模型路由", "接口验证"],
-      githubUrl: "https://github.com/Zzy-min/qingqing",
-      demoUrl: "https://github.com/Zzy-min/qingqing",
-      featured: true,
-      updatedAt: "2026-08-22",
-      status: "持续迭代",
-      role: "我负责产品方向、需求拆解、Python 后端调试、接口验证与跨端验收。",
-      contributions: ["把单供应商工作台重定位为供应商中立创作 Agent", "调试 Python Agent API、模型路由与预算审批", "完成 React、Flutter 与后端契约的跨端验证"],
-      aiContribution: {
-        assisted: ["辅助生成界面与接口实现草案、梳理失败路径"],
-        owned: ["产品重定位、路由规则、凭据安全边界、故障归因和跨端验收"]
-      },
-      screenshots: [
-        { src: "/projects/qingqing/desktop.png", alt: "轻青创作工作台桌面端真实验收截图", caption: "1440px 桌面端最终验收记录。", type: "runtime" },
-        { src: "/projects/qingqing/mobile.png", alt: "轻青创作工作台手机端真实验收截图", caption: "390px 手机端最终验收记录。", type: "runtime" }
-      ],
-      architecture: { image: "/projects/qingqing/architecture.svg", alt: "轻青 React、Flutter、Python API 与模型路由架构图", description: "跨端客户端共用 Python Agent API，由预算、凭据和任务状态约束多供应商模型路由。" },
-      challenges: [{
-        problem: "供应商失败容易被错误归因，跨端又可能呈现不一致状态。",
-        investigation: "检查 Agent Run、SQLite invocation 的 model、provider 与 error_code，再分别跑后端、Web 和 Flutter 验证。",
-        fix: "统一运行状态与接口契约，保留可追踪错误码，并补齐跨平台 CI。",
-        result: "供应商故障、业务错误和界面状态可以分层定位，跨端验收记录可复查。"
-      }],
-      verification: [
-        { label: "公开源码", description: "阶段性设计与实现代码", url: "https://github.com/Zzy-min/qingqing", kind: "source" },
-        { label: "提交记录", description: "后端、Web 与 Flutter 验证", url: "https://github.com/Zzy-min/qingqing/commits/main/", kind: "commit" },
-        { label: "项目文档", description: "模型路由与跨端结构说明", url: "https://github.com/Zzy-min/qingqing#readme", kind: "document" }
-      ]
-    },
-    ...recentProjects
+    }
   ],
   posts: [
     ...latestCsdnPosts,
@@ -605,14 +599,6 @@ export const sourceData: SiteConfig = {
       type: "project",
       evidence: "Git 提交 ffa8947 及其前序提交",
       sourceUrl: "https://github.com/Zzy-min/qling/commits/main/"
-    },
-    {
-      date: "2026-07-16",
-      title: "轻青完成跨平台 CI 与生产流程加固",
-      description: "我把 MiniMax 工作台继续演进为供应商中立创作 Agent，并验证 Windows、Web、Flutter 和后端工作流。",
-      type: "project",
-      evidence: "Git 提交 2fd9e67、2bca4af、c656c72",
-      sourceUrl: "https://github.com/Zzy-min/qingqing/commits/main/"
     },
     {
       date: "2026-07-12",
