@@ -96,7 +96,7 @@ describe('homepage redesign plan', () => {
     );
   });
 
-  test('header keeps exactly five requested navigation destinations', () => {
+  test('header keeps five primary links including /timeline and exposes quick email copy', () => {
     render(<Header />);
 
     const navigation = screen.getByRole('navigation', { name: '主导航' });
@@ -104,10 +104,11 @@ describe('homepage redesign plan', () => {
       '首页',
       '项目',
       '博客',
-      'Now',
+      '时间线',
       '简历',
     ]);
     expect(within(navigation).queryByRole('link', { name: '关于我' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '一键复制联系邮箱 zzy19812007@gmail.com' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '快捷搜索' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /切换到.*主题/ })).toBeInTheDocument();
   });
@@ -147,26 +148,38 @@ describe('homepage redesign plan', () => {
     expect(screen.queryByText('可直接在线浏览，也可以下载 PDF 后离线查看。')).not.toBeInTheDocument();
   });
 
-  test('homepage spotlight rows render unified architectural diagrams for all top-3 priority projects', () => {
+  test('homepage uses 3-layer showcase: flagship visual stages, codex-router PR ledger, and 3-col grid', () => {
     const { container } = render(<HomePage />);
-    const spotlightImages = [...container.querySelectorAll('.project-list img')].map((img) =>
+    const flagshipImages = [...container.querySelectorAll('.project-list img')].map((img) =>
       img.getAttribute('src')
     );
 
-    expect(spotlightImages).toEqual([
+    expect(flagshipImages).toEqual([
       '/projects/voling/architecture.svg',
       '/projects/qling/architecture.svg',
-      '/projects/codex-router/architecture.svg',
     ]);
+
+    const ossLedger = container.querySelector('[data-project-layer="oss-ledger"]');
+    expect(ossLedger).not.toBeNull();
+    expect(within(ossLedger as HTMLElement).getByRole('link', { name: /#178/ })).toBeInTheDocument();
+    expect(within(ossLedger as HTMLElement).getByRole('link', { name: /#264/ })).toBeInTheDocument();
+    expect(within(ossLedger as HTMLElement).getByRole('link', { name: /#295/ })).toBeInTheDocument();
+    expect(within(ossLedger as HTMLElement).getByRole('link', { name: /#372/ })).toBeInTheDocument();
+
+    const prodGrid = container.querySelector('[data-project-layer="production-grid"]');
+    expect(prodGrid).not.toBeNull();
+    expect(within(prodGrid as HTMLElement).getByRole('heading', { name: '轻·棋局 XiangqiArena' })).toBeInTheDocument();
   });
 
-  test('homepage routes recent onsite essays internally and exposes one-click email copy buttons', () => {
+  test('homepage links directly to CSDN articles and exposes zero-second contact in Hero & footer', () => {
     render(<HomePage />);
 
     const essayLink = screen.getByRole('link', {
-      name: /轻灵 Qling v1\.5 → v2\.0 复盘/,
+      name: /DeepSeek Harness 实践指南/,
     });
-    expect(essayLink).toHaveAttribute('href', '/blog/qling-v2-hardening-and-eval');
+    expect(essayLink).toHaveAttribute('href', 'https://blog.csdn.net/Zzydzyg0618/article/details/163927453');
+    expect(essayLink).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('button', { name: '一键复制联系邮箱 zzy19812007@gmail.com' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /复制邮箱 zzy19812007@gmail\.com/ })).toBeInTheDocument();
   });
 });

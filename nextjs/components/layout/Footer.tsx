@@ -10,7 +10,6 @@ export function Footer() {
         <div className="flex flex-wrap gap-5 font-medium">
           <SiteLink href="/timeline" className="transition-colors hover:text-text">时间线</SiteLink>
           <SiteLink href="/about" className="transition-colors hover:text-text">关于我</SiteLink>
-          <SiteLink href="/now" className="transition-colors hover:text-text">近况 /now</SiteLink>
           <SiteLink href="/rss.xml" external className="transition-colors hover:text-text">RSS</SiteLink>
           <SiteLink href="/llms.txt" external className="transition-colors hover:text-text">llms.txt</SiteLink>
           {siteData.socials.map((item) => (

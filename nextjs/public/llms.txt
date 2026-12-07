@@ -6,7 +6,7 @@
 - GitHub: https://github.com/Zzy-min
 - Resume (PDF): https://qling.it.com/resume.pdf
 - Resume Preview: https://qling.it.com/resume/
-- Now: https://qling.it.com/now/
+- Timeline: https://qling.it.com/timeline/
 - RSS Feed: https://qling.it.com/rss.xml
 - CSDN Blog: https://blog.csdn.net/Zzydzyg0618
 - Email: zzy19812007@gmail.com | 2293822701@qq.com
@@ -33,10 +33,9 @@
 - **StudyLoop**: https://qling.it.com/projects/studyloop/ | Repo: https://github.com/Zzy-min/studyloop
   - Stack: Flutter, Dart, SQLite, RevenueCat (Shipaton Next Gen Award entry).
 
-## Recent Onsite Technical Essays (20 Full-Text Markdown Articles)
-- [轻灵 Qling v1.5 → v2.0 复盘：SQLite 断点恢复、显式终态与 SWE-bench 容器评测](https://qling.it.com/blog/qling-v2-hardening-and-eval/)
-- [为 3.9k★ 开源项目 codex-router 合入 8 个 PR：Responses SSE 保真、有界重试与 Windows ACL 实践](https://qling.it.com/blog/codex-router-eight-prs-retrospective/)
-- [Voling 日记可靠性工程：微信原生小程序弱网重试、会话并发锁与真机录音排查](https://qling.it.com/blog/voling-wechat-miniprogram-reliability/)
-- [证据优先（Evidence-First）：Qling 出海智察如何用引用契约与 200 例黄金集拦住模型幻觉](https://qling.it.com/blog/qling-crossborder-citation-contract/)
-- [DeepSeek Harness 实践指南：从安装到自写插件，吃透「一切皆插件」](https://qling.it.com/blog/deepseek-harness-guide/)
-- Full index & archive: https://qling.it.com/blog/ (20 onsite essays + CSDN archive) | RSS: https://qling.it.com/rss.xml
+## Technical Writing (CSDN Writing Index)
+- [DeepSeek Harness 实践指南：从安装到自写插件，吃透「一切皆插件」](https://blog.csdn.net/Zzydzyg0618/article/details/163927453)
+- [MySQL 学习笔记 01：从概念到约束，搭好库表骨架](https://blog.csdn.net/Zzydzyg0618/article/details/163161740)
+- [网络基础一次理清：IP、端口、套接字与 TCP/UDP](https://blog.csdn.net/Zzydzyg0618/article/details/163137819)
+- [用 Hermes Agent 搭建成熟工作流：从聊天机器人到自动化团队](https://blog.csdn.net/Zzydzyg0618/article/details/162734068)
+- Full searchable index: https://qling.it.com/blog/ | RSS: https://qling.it.com/rss.xml

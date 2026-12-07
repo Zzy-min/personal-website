@@ -41,8 +41,9 @@ describe('content page redesign plan', () => {
     expect(screen.getByRole('heading', { name: '写作是我复盘和表达技术理解的方式' })).toBeInTheDocument();
     expect(text.indexOf('精选文章')).toBeGreaterThanOrEqual(0);
     expect(text.indexOf('全部文章')).toBeGreaterThan(text.indexOf('精选文章'));
-    expect(text).toContain(siteData.posts[0].featuredReason ?? '');
-    expect(screen.getByPlaceholderText('搜索文章...')).toBeInTheDocument();
+    const featuredWithReason = siteData.posts.find((post) => post.featured && post.featuredReason);
+    expect(text).toContain(featuredWithReason?.featuredReason ?? '');
+    expect(screen.getByPlaceholderText(/搜索文章/)).toBeInTheDocument();
   });
 
   test('project archive cards keep evidence details and outbound links for non-featured work', () => {
@@ -79,25 +80,29 @@ describe('content page redesign plan', () => {
     expect(screen.getByRole('button', { name: 'Self-hosted' })).toBeInTheDocument();
   });
 
-  test('blog archive entries keep article links and show an empty state for unmatched search', () => {
+  test('blog archive entries link directly to CSDN, support multi-word search, and show an empty state', () => {
     render(<BlogPage />);
 
-    const archivePost = siteData.posts.find((post) => !post.featured && !post.slug);
+    const archivePost = siteData.posts.find((post) => !post.featured);
 
     expect(archivePost).toBeDefined();
-
-    fireEvent.click(screen.getByRole('tab', { name: /早期 CSDN 归档/ }));
 
     const cardHeading = screen.getByRole('heading', { name: archivePost!.title });
     const card = cardHeading.closest('article');
 
     expect(card).not.toBeNull();
-    expect(within(card!).getByRole('link', { name: '阅读原文' })).toHaveAttribute(
+    expect(within(card!).getByRole('link', { name: 'CSDN ↗' })).toHaveAttribute(
       'href',
       archivePost!.sourceUrl
     );
 
-    fireEvent.change(screen.getByPlaceholderText('搜索文章...'), {
+    const searchInput = screen.getByPlaceholderText(/搜索文章/);
+    fireEvent.change(searchInput, {
+      target: { value: 'Java 线程' },
+    });
+    expect(screen.getByText(/线程进阶/)).toBeInTheDocument();
+
+    fireEvent.change(searchInput, {
       target: { value: '不存在的文章关键词' },
     });
 
@@ -130,11 +135,12 @@ describe('content page redesign plan', () => {
     expect(screen.getByText('河南郑州')).toBeInTheDocument();
   });
 
-  test('timeline page presents milestones as a first-person development record', () => {
+  test('timeline page presents pinned current focus and milestones', () => {
     const { container } = render(<TimelinePage />);
     const text = container.textContent ?? '';
 
     expect(screen.getByRole('heading', { name: '我的学习与开发记录' })).toBeInTheDocument();
+    expect(text).toContain('进行中 · 2026.12');
     expect(text).toContain('相关记录');
     expect(text).toContain(siteData.timeline[0].title);
   });

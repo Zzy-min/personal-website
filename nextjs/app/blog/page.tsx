@@ -8,24 +8,12 @@ import { FilterGroup } from "@/components/ui/FilterGroup";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { formatDate, sortByDateDesc } from "@/lib/utils";
 
-type ArchiveTab = "onsite" | "csdn" | "all";
-
 export default function BlogPage() {
-  const [tab, setTab] = useState<ArchiveTab>("onsite");
   const [filter, setFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const featuredPosts = useMemo(
     () => sortByDateDesc(siteData.posts.filter((post) => post.featured), "publishedAt").slice(0, 3),
-    []
-  );
-
-  const onsiteCount = useMemo(
-    () => siteData.posts.filter((post) => Boolean(post.slug)).length,
-    []
-  );
-  const csdnCount = useMemo(
-    () => siteData.posts.filter((post) => !post.slug).length,
     []
   );
 
@@ -35,33 +23,35 @@ export default function BlogPage() {
     return Array.from(tags);
   }, []);
 
-  const isFiltering = Boolean(searchQuery.trim()) || filter !== "all";
-
   const filteredPosts = useMemo(() => {
     let posts = sortByDateDesc(siteData.posts, "publishedAt");
-
-    if (!isFiltering) {
-      if (tab === "onsite") posts = posts.filter((post) => Boolean(post.slug));
-      else if (tab === "csdn") posts = posts.filter((post) => !post.slug);
-    }
 
     if (filter !== "all") {
       posts = posts.filter((post) => post.tags.includes(filter));
     }
 
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      posts = posts.filter(
-        (post) =>
-          post.title.toLowerCase().includes(query) ||
-          post.summary.toLowerCase().includes(query) ||
-          post.tags.some((tag) => tag.toLowerCase().includes(query)) ||
-          post.takeaways?.some((item) => item.toLowerCase().includes(query))
-      );
+    const tokens = searchQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (tokens.length > 0) {
+      posts = posts.filter((post) => {
+        const haystack = [
+          post.title,
+          post.summary,
+          post.featuredReason ?? "",
+          post.tags.join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return tokens.every((token) => haystack.includes(token));
+      });
     }
 
     return posts;
-  }, [tab, filter, searchQuery, isFiltering]);
+  }, [filter, searchQuery]);
 
   const groupedByYear = useMemo(() => {
     const groups = new Map<string, typeof filteredPosts>();
@@ -78,111 +68,74 @@ export default function BlogPage() {
     <div className="page-shell">
       <section className="mx-auto max-w-6xl">
         <div className="page-intro">
-          <Badge>精选文章</Badge>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge>技术写作 · CSDN 原创索引</Badge>
+            <SiteLink
+              href={siteData.site.blog}
+              external
+              className="font-mono text-xs font-semibold text-[#285943] hover:underline underline-offset-4"
+            >
+              CSDN 博客主页 ↗
+            </SiteLink>
+          </div>
           <h1>写作是我复盘和表达技术理解的方式</h1>
           <p>
-            已将代表项目实战与核心 CSDN 专题迁移为站内全文（支持代码高亮与目录大纲）；其余早期基础笔记保留在 CSDN 归档分区。
+            全部 {siteData.posts.length} 篇文章均原文发布于 CSDN 个人博客，站内提供按年份分组、标签筛选与多关键词检索的真实目录索引，点击任意条目直达原文。
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-3">
-          {featuredPosts.map((post) => (
-            <article
-              key={post.title}
-              className="flex flex-col justify-between border-t-2 border-text pt-4"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs font-semibold text-[#285943]">
-                    {post.tags.slice(0, 2).join(" · ")}
-                  </span>
-                  <span className="font-mono text-xs text-muted">{formatDate(post.publishedAt)}</span>
+        <div className="mt-10 border-t border-line pt-6">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-muted">
+              精选文章
+            </h2>
+            <span className="font-mono text-xs text-muted">点击直达 CSDN 原文</span>
+          </div>
+          <div className="divide-y divide-line border-b border-line">
+            {featuredPosts.map((post) => (
+              <article
+                key={post.sourceUrl}
+                className="group grid gap-3 py-5 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:items-start md:gap-6"
+              >
+                <div className="font-mono text-xs text-muted pt-1">
+                  {formatDate(post.publishedAt)}
                 </div>
-                <h2 className="mt-3 text-xl font-bold leading-snug text-text">
-                  <SiteLink
-                    href={post.slug ? `/blog/${post.slug}` : post.sourceUrl}
-                    external={!post.slug}
-                    className="hover:text-[#285943] transition-colors"
-                  >
-                    {post.title}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-lg font-bold leading-snug text-text group-hover:text-[#285943]">
+                      <SiteLink href={post.sourceUrl} external>
+                        {post.title}
+                      </SiteLink>
+                    </h3>
+                    <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-[#285943]">
+                      CSDN ↗
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{post.summary}</p>
+                  {post.featuredReason && (
+                    <p className="mt-2 border-l-2 border-[#285943]/45 pl-3 text-xs leading-relaxed text-muted">
+                      {post.featuredReason}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center md:pt-1">
+                  <SiteLink href={post.sourceUrl} external className="text-link font-mono text-xs">
+                    阅读原文 <span aria-hidden="true">↗</span>
                   </SiteLink>
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">{post.summary}</p>
-                {post.featuredReason && (
-                  <p className="mt-3 border-l-2 border-[#285943]/50 pl-3 text-xs leading-relaxed text-muted">
-                    {post.featuredReason}
-                  </p>
-                )}
-              </div>
-              <div className="mt-5">
-                <SiteLink
-                  href={post.slug ? `/blog/${post.slug}` : post.sourceUrl}
-                  external={!post.slug}
-                  className="text-link"
-                >
-                  {post.slug ? "阅读全文" : "阅读原文"} <span aria-hidden="true">↗</span>
-                </SiteLink>
-              </div>
-            </article>
-          ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl md:mt-24">
+      <section className="mx-auto mt-14 max-w-6xl md:mt-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <Badge variant="outline">全部文章</Badge>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-text md:text-4xl">继续查看完整写作档案</h2>
-          </div>
-
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="文章来源分类">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isFiltering && tab === "onsite"}
-              onClick={() => {
-                setTab("onsite");
-                setFilter("all");
-                setSearchQuery("");
-              }}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                !isFiltering && tab === "onsite"
-                  ? "border-[#285943] bg-[#eef5f0] text-[#285943]"
-                  : "border-line bg-surface text-muted hover:text-text"
-              }`}
-            >
-              站内深度全文 ({onsiteCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isFiltering && tab === "csdn"}
-              onClick={() => {
-                setTab("csdn");
-                setFilter("all");
-                setSearchQuery("");
-              }}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                !isFiltering && tab === "csdn"
-                  ? "border-[#285943] bg-[#eef5f0] text-[#285943]"
-                  : "border-line bg-surface text-muted hover:text-text"
-              }`}
-            >
-              早期 CSDN 归档 ({csdnCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isFiltering || tab === "all"}
-              onClick={() => setTab("all")}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                isFiltering || tab === "all"
-                  ? "border-[#285943] bg-[#eef5f0] text-[#285943]"
-                  : "border-line bg-surface text-muted hover:text-text"
-              }`}
-            >
-              全部 ({siteData.posts.length})
-            </button>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-text md:text-4xl">
+              写作索引（{filteredPosts.length} / {siteData.posts.length} 篇）
+            </h2>
           </div>
         </div>
 
@@ -190,7 +143,7 @@ export default function BlogPage() {
           <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18} strokeWidth={2} />
           <input
             type="text"
-            placeholder="搜索文章..."
+            placeholder="搜索文章（支持空格分隔多关键词，如：Java 线程、MySQL 约束）..."
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             aria-label="搜索文章"
@@ -210,51 +163,45 @@ export default function BlogPage() {
           {groupedByYear.length > 0 ? (
             groupedByYear.map(([year, yearPosts]) => (
               <div key={year}>
-                <div className="mb-2 flex items-baseline justify-between border-b-2 border-text pb-2">
+                <div className="mb-1 flex items-baseline justify-between border-b-2 border-text pb-2">
                   <h3 className="font-mono text-lg font-bold text-text">{year}</h3>
                   <span className="font-mono text-xs text-muted">{yearPosts.length} 篇</span>
                 </div>
                 <div className="divide-y divide-line">
-                  {yearPosts.map((post) => {
-                    const href = post.slug ? `/blog/${post.slug}` : post.sourceUrl;
-                    const isExternal = !post.slug;
-                    return (
-                      <article
-                        key={post.title}
-                        className="group flex flex-col justify-between gap-2 py-4 transition-colors md:flex-row md:items-center"
-                      >
-                        <div className="min-w-0 flex-1 pr-4">
-                          <div className="flex flex-wrap items-center gap-2.5">
-                            <h4 className="text-base font-bold text-text group-hover:text-[#285943] md:text-lg">
-                              <SiteLink href={href} external={isExternal}>
-                                {post.title}
-                              </SiteLink>
-                            </h4>
+                  {yearPosts.map((post) => (
+                    <article
+                      key={post.sourceUrl}
+                      className="group flex flex-col justify-between gap-2 py-3.5 transition-colors md:flex-row md:items-center"
+                    >
+                      <div className="min-w-0 flex-1 pr-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-base font-semibold text-text group-hover:text-[#285943]">
+                            <SiteLink href={post.sourceUrl} external>
+                              {post.title}
+                            </SiteLink>
+                          </h4>
+                          {post.tags.slice(0, 2).map((tag) => (
                             <span
-                              className={`rounded-full border px-2 py-0.5 font-mono text-[0.68rem] font-semibold ${
-                                post.slug
-                                  ? "border-emerald-900/20 bg-[#eef5f0] text-[#285943]"
-                                  : "border-line bg-surface-muted text-muted"
-                              }`}
+                              key={tag}
+                              className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[0.68rem] text-muted"
                             >
-                              {post.slug ? "站内全文" : "CSDN ↗"}
+                              {tag}
                             </span>
-                          </div>
-                          <p className="mt-1 line-clamp-1 text-sm text-muted">{post.summary}</p>
+                          ))}
                         </div>
-                        <div className="flex flex-shrink-0 items-center gap-4">
-                          <span className="font-mono text-xs text-muted">{formatDate(post.publishedAt)}</span>
-                          <SiteLink
-                            href={href}
-                            external={isExternal}
-                            className="font-mono text-xs font-semibold text-text hover:text-[#285943]"
-                          >
-                            {post.slug ? "阅读全文" : "阅读原文"}
-                          </SiteLink>
-                        </div>
-                      </article>
-                    );
-                  })}
+                      </div>
+                      <div className="flex flex-shrink-0 items-center gap-4">
+                        <span className="font-mono text-xs text-muted">{formatDate(post.publishedAt)}</span>
+                        <SiteLink
+                          href={post.sourceUrl}
+                          external
+                          className="font-mono text-xs font-semibold text-[#285943] hover:underline underline-offset-4"
+                        >
+                          CSDN ↗
+                        </SiteLink>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               </div>
             ))

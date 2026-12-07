@@ -53,7 +53,7 @@ test('recruiter-facing profile keeps the honest skill boundary and current conta
     { label: '首页', href: '/' },
     { label: '项目', href: '/projects' },
     { label: '博客', href: '/blog' },
-    { label: 'Now', href: '/now' },
+    { label: '时间线', href: '/timeline' },
     { label: '简历', href: '/resume' }
   ]);
 });
@@ -64,19 +64,17 @@ test('the current website project only points to the official domain', () => {
   expect(currentWebsite?.demoUrl).toBe('https://qling.it.com');
 });
 
-test('CSDN articles have unique source links and preserve public metadata', () => {
-  const externalPosts = siteData.posts.filter((post) => !post.slug);
-  expect(new Set(externalPosts.map((post) => post.sourceUrl)).size).toBe(externalPosts.length);
+test('CSDN articles have unique source links and preserve public metadata without forged slugs', () => {
+  expect(siteData.posts.every((post) => !post.slug)).toBe(true);
+  expect(new Set(siteData.posts.map((post) => post.sourceUrl)).size).toBe(siteData.posts.length);
   expect(siteData.posts.find((post) => post.sourceUrl.endsWith('/163161740'))).toMatchObject({
     publishedAt: '2026-07-24',
-    slug: 'mysql-stage-one',
   });
   expect(siteData.posts.find((post) => post.sourceUrl.endsWith('/163137819'))).toMatchObject({
     title: '网络基础一次理清：IP、端口、套接字与 TCP/UDP',
     publishedAt: '2026-07-23',
-    slug: 'network-basics-ip-port-socket',
   });
-  expect(externalPosts.length).toBeGreaterThanOrEqual(30);
+  expect(siteData.posts.length).toBeGreaterThanOrEqual(45);
 });
 
 test('all featured projects describe responsibilities, follow priority order, and exclude qingqing', () => {
@@ -104,7 +102,7 @@ test('all featured projects describe responsibilities, follow priority order, an
 test('the Harness summary links to its original and appears only once', () => {
   const matches = siteData.posts.filter((post) => post.sourceUrl.endsWith('/163927453'));
   expect(matches).toHaveLength(1);
-  expect(matches[0].slug).toBe('deepseek-harness-guide');
+  expect(matches[0].sourceUrl).toBe('https://blog.csdn.net/Zzydzyg0618/article/details/163927453');
 });
 
 test('recent timeline entries distinguish claims from verifiable evidence and exclude qingqing', () => {

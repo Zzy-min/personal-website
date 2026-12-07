@@ -57,20 +57,11 @@ describe('portfolio content model', () => {
     const codexRouter = siteData.projects.find((project) => project.slug === 'codex-router');
     expect(codexRouter?.summary).toContain('#178');
     expect(codexRouter?.summary).toContain('#376');
-
-    expect(siteData.posts.some((post) => post.slug === 'qling-v2-hardening-and-eval')).toBe(true);
-    expect(siteData.posts.some((post) => post.slug === 'codex-router-eight-prs-retrospective')).toBe(true);
   });
 
-  it('provides 20 complete onsite markdown articles', () => {
-    const summaries = siteData.posts.filter((post) => post.slug);
-    expect(summaries.length).toBeGreaterThanOrEqual(20);
-    expect(new Set(summaries.map((post) => post.slug)).size).toBe(summaries.length);
-    for (const post of summaries) {
-      expect(post.takeaways?.length).toBeGreaterThanOrEqual(3);
-      expect(post.content?.length ?? 0).toBeGreaterThan(200);
-      expect(() => new URL(post.sourceUrl)).not.toThrow();
-      expect(post.relatedProjectSlugs ?? []).not.toContain('qingqing');
-    }
+  it('indexes authentic CSDN articles without AI-rewritten onsite slugs', () => {
+    expect(siteData.posts.length).toBeGreaterThanOrEqual(45);
+    expect(siteData.posts.every((post) => !post.slug && post.sourceUrl.startsWith('https://blog.csdn.net/'))).toBe(true);
+    expect(new Set(siteData.posts.map((post) => post.sourceUrl)).size).toBe(siteData.posts.length);
   });
 });

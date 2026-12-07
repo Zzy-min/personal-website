@@ -5,10 +5,9 @@ import { SITE_URL } from '@/lib/metadata';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['/', '/about/', '/projects/', '/blog/', '/timeline/', '/resume/', '/now/'];
+  const routes = ['/', '/about/', '/projects/', '/blog/', '/timeline/', '/resume/'];
   const projects = siteData.projects.filter((project) => project.slug).map((project) => `/projects/${project.slug}/`);
-  const summaries = siteData.posts.filter((post) => post.slug).map((post) => `/blog/${post.slug}/`);
-  return [...routes, ...projects, ...summaries].map((route) => ({
+  return [...routes, ...projects].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date('2026-12-07'),
     changeFrequency: route === '/' ? 'weekly' : 'monthly',

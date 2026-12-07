@@ -209,6 +209,16 @@ export const recentProjects: Project[] = [
 
 export const recentTimeline: TimelineItem[] = [
   {
+    date: '2026-12-07',
+    title: '当前聚焦：轻灵 Qling v2.0.0 全栈加固与 AI Agent 实习求职',
+    description:
+      '在 v1.5.0 四渠道发布基础上持续推进 SQLite 状态机不变量（I1-I8）属性测试、Computer Use v3 与容器化 SWE-bench / OSWorld 评测回路；同步跟进 codex-router 协议兼容，并寻找 AI Agent 开发与全栈工程实习机会（支持远程或线下）。',
+    type: 'project',
+    isCurrent: true,
+    evidence: 'Zzy-min/qling 公开仓库与最新简历（2026-12-07）',
+    sourceUrl: 'https://github.com/Zzy-min/qling'
+  },
+  {
     date: '2026-12-06',
     title: '轻灵 Qling 发布 v1.5.0 四渠道并推进 v2.0.0 容器化评测与全栈加固',
     description:

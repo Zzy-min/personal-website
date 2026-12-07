@@ -124,6 +124,7 @@ export interface TimelineItem {
   title: string;
   description: string;
   type: 'blog' | 'learning' | 'project' | 'website';
+  isCurrent?: boolean;
   evidence?: string;
   sourceUrl?: string;
 }
@@ -779,7 +780,7 @@ export const sourceData: SiteConfig = {
     { label: "首页", href: "/" },
     { label: "项目", href: "/projects" },
     { label: "博客", href: "/blog" },
-    { label: "Now", href: "/now" },
+    { label: "时间线", href: "/timeline" },
     { label: "简历", href: "/resume" }
   ],
   socials: [

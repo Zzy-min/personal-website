@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Check, Mail, Menu, X } from "lucide-react";
 import { siteData } from "@/lib/data";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { ThemeToggle } from "@/components/features/ThemeToggle";
@@ -11,6 +11,20 @@ import { CommandPalette } from "@/components/features/CommandPalette";
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [copiedHeaderEmail, setCopiedHeaderEmail] = useState(false);
+  const quickEmail =
+    siteData.profile.additionalEmails?.[0] ??
+    `${siteData.profile.email.user}@${siteData.profile.email.domain}`;
+
+  const handleCopyHeaderEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(quickEmail);
+      setCopiedHeaderEmail(true);
+      window.setTimeout(() => setCopiedHeaderEmail(false), 2200);
+    } catch {
+      window.location.href = `mailto:${quickEmail}`;
+    }
+  };
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-xl transition-colors">
@@ -42,6 +56,20 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyHeaderEmail}
+              title={`点击复制邮箱 ${quickEmail}`}
+              aria-label={`一键复制联系邮箱 ${quickEmail}`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 font-mono text-xs font-semibold text-muted transition-colors hover:border-line-dark hover:text-text"
+            >
+              {copiedHeaderEmail ? (
+                <Check size={14} className="text-[#285943]" aria-hidden="true" />
+              ) : (
+                <Mail size={14} aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{copiedHeaderEmail ? "已复制" : "联系"}</span>
+            </button>
             <CommandPalette />
             <ThemeToggle />
             <button

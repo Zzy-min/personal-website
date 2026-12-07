@@ -27,12 +27,11 @@ describe('SEO endpoints', () => {
       '/blog/',
       '/timeline/',
       '/resume/',
-      '/now/',
     ]) {
       expect(urls).toContain(`https://qling.it.com${route}`);
     }
-    expect(urls).toContain('https://qling.it.com/blog/qling-v2-hardening-and-eval/');
-    expect(urls).toContain('https://qling.it.com/blog/network-basics-ip-port-socket/');
+    expect(urls).not.toContain('https://qling.it.com/now/');
+    expect(urls).not.toContain('https://qling.it.com/blog/qling-v2-hardening-and-eval/');
     expect(urls).not.toContain('https://qling.it.com/projects/qingqing/');
   });
 

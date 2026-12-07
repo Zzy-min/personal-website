@@ -1,9 +1,13 @@
 import { siteData } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { HeroContactBar } from "@/components/features/HeroContactBar";
 
 export function Hero() {
   const postMetric = siteData.metrics.find((item) => item.key === "posts")?.value ?? String(siteData.posts.length);
+  const contactEmail =
+    siteData.profile.additionalEmails?.[0] ??
+    `${siteData.profile.email.user}@${siteData.profile.email.domain}`;
 
   return (
     <section data-home-section="hero" className="hero-field mx-auto max-w-6xl px-4 pb-12 pt-10 md:pb-16 md:pt-14">
@@ -31,6 +35,12 @@ export function Hero() {
             查看项目 <span aria-hidden="true">↗</span>
           </SiteLink>
         </div>
+
+        <HeroContactBar
+          email={contactEmail}
+          githubUrl={siteData.site.github}
+          blogUrl={siteData.site.blog}
+        />
       </div>
 
       <dl

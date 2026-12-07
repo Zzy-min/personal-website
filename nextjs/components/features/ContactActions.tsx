@@ -45,7 +45,7 @@ export function ContactActions({
       <button
         type="button"
         onClick={() => handleCopy(primaryEmail)}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2 font-mono text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-500 hover:text-black"
+        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-xs font-semibold text-text transition-colors hover:border-line-dark hover:bg-surface-muted"
         aria-label={`复制邮箱 ${primaryEmail}`}
       >
         {copiedEmail === primaryEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
