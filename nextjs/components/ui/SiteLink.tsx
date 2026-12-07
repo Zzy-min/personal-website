@@ -51,7 +51,7 @@ export function SiteLink({
     <a
       href={href}
       target={external ? '_blank' : undefined}
-      rel={external ? 'noreferrer' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       className={cn(className)}
       onClick={handleClick}
       download={download}

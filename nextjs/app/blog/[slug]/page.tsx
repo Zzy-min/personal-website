@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { siteData } from "@/lib/data";
 import { createPageMetadata } from "@/lib/metadata";
 import { formatDate } from "@/lib/utils";
@@ -29,7 +29,11 @@ export default async function SummaryPage({ params }: { params: Promise<{ slug: 
         <div className="flex flex-wrap gap-2">{post.tags.map((tag) => <Badge key={tag} variant="outline">{tag}</Badge>)}</div>
         <h1 className="mt-6 text-[clamp(2.5rem,7vw,4.8rem)] font-bold leading-[1.08] tracking-tight text-zinc-950">{post.title}</h1>
         <p className="mt-5 max-w-3xl text-xl leading-9 text-zinc-700">{post.summary}</p>
-        <time className="mt-5 block font-mono text-sm font-semibold text-zinc-600" dateTime={post.publishedAt}>发布于 {formatDate(post.publishedAt)}</time>
+        <div className="mt-5 flex flex-wrap items-center gap-4 font-mono text-sm font-semibold text-zinc-600">
+          <time dateTime={post.publishedAt}>发布于 {formatDate(post.publishedAt)}</time>
+          <span>·</span>
+          <span>站内全文 · 约 {Math.max(2, Math.ceil(((post.sections?.map((s) => s.body).join("") ?? "") + post.summary).length / 320))} 分钟阅读</span>
+        </div>
       </header>
       <div className="py-10">
         {post.sections?.map((section) => (
@@ -54,9 +58,9 @@ export default async function SummaryPage({ params }: { params: Promise<{ slug: 
             <h2 className="text-3xl font-bold tracking-tight text-zinc-950">关联项目</h2>
             <div className="mt-5 flex flex-wrap gap-4">
               {projects.map((project) => (
-                <Link className="border-b border-zinc-900 pb-1 font-semibold text-zinc-950 hover:text-blue-600 transition-colors" href={`/projects/${project.slug}`} key={project.slug}>
+                <SiteLink className="border-b border-zinc-900 pb-1 font-semibold text-zinc-950 hover:text-blue-600 transition-colors" href={`/projects/${project.slug}`} key={project.slug}>
                   {project.title} ↗
-                </Link>
+                </SiteLink>
               ))}
             </div>
           </section>

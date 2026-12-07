@@ -27,6 +27,7 @@ describe('SEO endpoints', () => {
       '/blog/',
       '/timeline/',
       '/resume/',
+      '/now/',
     ]) {
       expect(urls).toContain(`https://qling.it.com${route}`);
     }
@@ -43,14 +44,18 @@ describe('SEO endpoints', () => {
 });
 
 describe('public resume assets', () => {
-  it('keeps only the current resume and preview', () => {
+  it('keeps only the current resume and required static assets', () => {
     const names = fs.readdirSync(publicDir);
-    expect(names).toContain('张子阳-AI-Agent开发实习生-20261207.pdf');
-    expect(names).toContain('张子阳-AI-Agent开发实习生-20261207-preview.jpg');
+    expect(names).toContain('resume.pdf');
+    expect(names).toContain('resume-preview.jpg');
+    expect(names).toContain('og-card.png');
+    expect(names).toContain('favicon.ico');
+    expect(names).toContain('apple-touch-icon.png');
+    expect(names).toContain('llms.txt');
     expect(names.some((name) => name.includes('20260725-v3'))).toBe(false);
     expect(names.some((name) => name.includes('MagicCV'))).toBe(false);
     expect(names.filter((name) => name.endsWith('.pdf'))).toEqual([
-      '张子阳-AI-Agent开发实习生-20261207.pdf',
+      'resume.pdf',
     ]);
   });
 });

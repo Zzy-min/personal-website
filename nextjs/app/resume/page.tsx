@@ -13,7 +13,7 @@ export default function ResumePage() {
             郑州轻工业大学 · 软件工程（大二） · 第 17 届蓝桥杯 Java 省赛二等奖 · 2026 年 12 月更新
           </p>
         </div>
-        <Button href={siteData.site.resume} download>
+        <Button href={siteData.site.resume} download="张子阳-AI-Agent开发实习生-20261207.pdf">
           下载 PDF 简历
         </Button>
       </section>
@@ -28,7 +28,7 @@ export default function ResumePage() {
               className="h-auto w-full"
               decoding="async"
               height="2105"
-              src="/张子阳-AI-Agent开发实习生-20261207-preview.jpg"
+              src="/resume-preview.jpg"
               width="1490"
             />
           </div>

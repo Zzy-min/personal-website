@@ -1,0 +1,39 @@
+# 张子阳 (Zzy-min) — AI Agent & Full-Stack Engineering Portfolio
+
+> 郑州轻工业大学 · 软件工程本科（大二，2025/09–至今）｜第 17 届蓝桥杯全国软件和信息技术专业人才大赛 Java 省赛二等奖。专注本地优先（Local-First）AI Agent 工具链、多模型路由网关与高可用全栈工程。
+
+- Website: https://qling.it.com/
+- GitHub: https://github.com/Zzy-min
+- Resume (PDF): https://qling.it.com/resume.pdf
+- Resume Preview: https://qling.it.com/resume/
+- Now: https://qling.it.com/now/
+- RSS Feed: https://qling.it.com/rss.xml
+- CSDN Blog: https://blog.csdn.net/Zzydzyg0618
+- Email: zzy19812007@gmail.com | 2293822701@qq.com
+
+## Featured Projects (Tier 1 -> Tier 3)
+
+### Tier 1: Core Flagship Projects
+- **Voling 日记 (Voonie)**: https://qling.it.com/projects/voling/ | Repo: https://github.com/Zzy-min/voonie
+  - Stack: 微信原生小程序 (TypeScript/WXML/WXSS), React 19, FastAPI, SQLAlchemy, Redis (ARQ), RecorderManager / Faster Whisper.
+  - Highlights: AI voice diary, transcription, semantic illustration, storybook, memory calendar, Vonnie companion, session lock, idempotent writes, Android/iPhone real-device QA.
+- **轻灵 Qling**: https://qling.it.com/projects/qling/ | Repo: https://github.com/Zzy-min/qling | npm: https://www.npmjs.com/package/@qlingzzy/qling
+  - Stack: TypeScript, Node.js, SQLite, MCP, Electron + React Desktop.
+  - Highlights: v1.5.0 distributed across GitHub Release, npm (`@qlingzzy/qling`), WinGet (`Zzy-min.qling`, PR #494170), and Scoop (`Zzy-min/scoop-qling`); SQLite Checkpoint/Resume, failure-context retention, Computer Use v3, domain verification v3, and v2.0.0 PBT invariants & containerized SWE-bench/OSWorld benchmarks.
+
+### Tier 2: Core Open-Source Maintenance
+- **codex-router**: https://qling.it.com/projects/codex-router/ | Upstream: https://github.com/duolahypercho/codex-router (3.9k+ Stars) | Standalone Module: https://github.com/Zzy-min/antigravity-oauth-integration
+  - Contributions: 8 merged PRs (`#178`, `#264`, `#295`, `#308`, `#372`, `#374`, `#375`, `#376`) covering Grok whole-number tool schema coercion, Responses SSE tool call preservation, 30s/1MiB bounded retry, Windows private-file ACL & scheduled-task tray lifecycle hardening, custom tray icons, provider-grouped model catalog, and Antigravity OAuth integration.
+
+### Tier 3: Production & Multi-Platform Engineering
+- **轻·棋局 XiangqiArena**: https://qling.it.com/projects/xiangqi-arena/ | Live: https://www.xiangqiarena.com/ | Repo: https://github.com/Zzy-min/Chinese-chess
+  - Stack: Java 11, Native Undertow HTTP/WebSocket, PostgreSQL (HikariCP), H2, Pikafish/Rapfi/KataGo engine pool, Cloudflare Worker + Tunnel.
+- **Qling 出海智察**: https://qling.it.com/projects/qling-crossborder-insight/ | Repo: https://github.com/Zzy-min/qling-crossborder-insight
+  - Stack: React 19, TypeScript, Node.js, Dexie, Zod, Electron, Playwright. 306 unit/server tests (0 failures), 14 E2E, 200 golden evals, 12/12 Bailian contract evals (0 hallucinations).
+- **StudyLoop**: https://qling.it.com/projects/studyloop/ | Repo: https://github.com/Zzy-min/studyloop
+  - Stack: Flutter, Dart, SQLite, RevenueCat (Shipaton Next Gen Award entry).
+
+## Recent Onsite Technical Essays
+- [轻灵 Qling v1.5 → v2.0 复盘：SQLite 断点恢复、显式终态与 SWE-bench 容器评测](https://qling.it.com/blog/qling-v2-hardening-and-eval/)
+- [为 3.9k★ 开源项目 codex-router 合入 8 个 PR：Responses SSE 保真、有界重试与 Windows ACL 实践](https://qling.it.com/blog/codex-router-eight-prs-retrospective/)
+- [DeepSeek Harness 实践指南](https://qling.it.com/blog/deepseek-harness-guide/)

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/features/Hero";
+import { ContactActions } from "@/components/features/ContactActions";
 import { siteData } from "@/lib/data";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { formatDate, sortByDateDesc } from "@/lib/utils";
@@ -108,9 +109,13 @@ export default function HomePage() {
                     </ul>
                   )}
 
-                  <p className="mt-3"><strong className="text-text font-semibold">问题：</strong>{project.problem}</p>
-                  <p className="mt-2"><strong className="text-text font-semibold">成果：</strong>{project.outcome}</p>
-                  <p className="mt-2"><strong className="text-text font-semibold">我的职责：</strong>{project.role}</p>
+                  <p className="mt-3 text-base leading-relaxed text-zinc-700">{project.summary}</p>
+                  {project.highlights[0] && (
+                    <p className="mt-2 rounded-lg border border-zinc-200/80 bg-[#fafaf8] px-3.5 py-2 text-sm text-zinc-800">
+                      <strong className="font-mono text-xs uppercase tracking-wider text-[#285943] mr-2">核心交付</strong>
+                      {project.highlights[0]}
+                    </p>
+                  )}
                   <ul className="tag-list" aria-label={`${project.title} 技术标签`}>
                     {project.stack.slice(0, 5).map((item) => <li key={item}>{item}</li>)}
                   </ul>
@@ -182,16 +187,31 @@ export default function HomePage() {
         </div>
 
         <div className="article-list space-y-2">
-          {posts.map((post) => (
-            <article key={post.title} className="article-row group">
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-              <div>
-                <h3><SiteLink href={post.sourceUrl} external>{post.title}</SiteLink></h3>
-                <p>{post.summary}</p>
-              </div>
-              <span className="article-arrow" aria-hidden="true">↗</span>
-            </article>
-          ))}
+          {posts.map((post) => {
+            const href = post.slug ? `/blog/${post.slug}` : post.sourceUrl;
+            const isExternal = !post.slug;
+            return (
+              <article key={post.title} className="article-row group">
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3>
+                      <SiteLink href={href} external={isExternal}>
+                        {post.title}
+                      </SiteLink>
+                    </h3>
+                    {post.slug && (
+                      <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-[#285943]">
+                        站内全文
+                      </span>
+                    )}
+                  </div>
+                  <p>{post.summary}</p>
+                </div>
+                <span className="article-arrow" aria-hidden="true">↗</span>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -199,13 +219,13 @@ export default function HomePage() {
         <div className="contact-block">
           <p className="section-kicker">03 / CONTACT</p>
           <h2>如果我的项目与你正在做的事情有关，欢迎联系我。</h2>
-          <p>我目前在寻找 AI Agent 开发相关的实习与项目实践机会。</p>
-          <div className="contact-links">
-            <SiteLink href={`mailto:${siteData.profile.email.user}@${siteData.profile.email.domain}`}>QQ 邮箱</SiteLink>
-            {siteData.profile.additionalEmails?.map((email) => <SiteLink href={`mailto:${email}`} key={email}>Gmail</SiteLink>)}
-            <SiteLink href={siteData.site.github} external>GitHub</SiteLink>
-            <SiteLink href={siteData.site.blog} external>CSDN</SiteLink>
-          </div>
+          <p>我目前在寻找 AI Agent 开发与全栈工程实习机会（可随时沟通 · 支持远程或线下实习）。</p>
+          <ContactActions
+            primaryEmail={`${siteData.profile.email.user}@${siteData.profile.email.domain}`}
+            secondaryEmail={siteData.profile.additionalEmails?.[0]}
+            githubUrl={siteData.site.github}
+            blogUrl={siteData.site.blog}
+          />
         </div>
       </section>
     </div>

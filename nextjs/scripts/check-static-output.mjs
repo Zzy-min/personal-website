@@ -34,4 +34,9 @@ for (const file of files.filter((item) => extname(item) === '.html')) {
   }
 }
 
+const requiredAssets = ['og-card.png', 'favicon.ico', 'apple-touch-icon.png', 'resume.pdf', 'resume-preview.jpg', 'llms.txt', 'rss.xml'];
+for (const asset of requiredAssets) {
+  if (!names.includes(asset)) throw new Error(`缺少必需发布资产: ${asset}`);
+}
+
 console.log(`静态产物检查通过：${files.length} 个文件，未发现隐私资产或缺失资源。`);

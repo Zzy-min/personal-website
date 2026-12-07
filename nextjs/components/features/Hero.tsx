@@ -38,7 +38,7 @@ export function Hero() {
           </ul>
 
           <div className="hero-actions">
-            <Button href={siteData.site.resume} download>下载 PDF 简历</Button>
+            <Button href={siteData.site.resume} download="张子阳-AI-Agent开发实习生-20261207.pdf">下载 PDF 简历</Button>
             <Button href="/resume" variant="secondary">在线预览</Button>
             <SiteLink href="/projects" className="text-link">查看项目 <span aria-hidden="true">↗</span></SiteLink>
           </div>

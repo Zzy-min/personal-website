@@ -2,6 +2,66 @@ import type { Post } from "@/lib/content/source";
 
 export const onsiteSummaries: Post[] = [
   {
+    slug: "qling-v2-hardening-and-eval",
+    title: "轻灵 Qling v1.5 → v2.0 复盘：SQLite 断点恢复、显式终态与 SWE-bench 容器评测",
+    summary: "从 v1.5.0 四渠道发布到 v2.0.0 全栈加固，拆解轻灵如何用 SQLite 状态机、失败上下文保留与容器化 SWE-bench / OSWorld 评测避免 Agent 伪成功。",
+    featuredReason: "最新 2026 年 12 月实战复盘：覆盖多渠道发布、状态机不变量与容器评测闭环。",
+    publishedAt: "2026-12-06",
+    tags: ["轻灵", "AI Agent", "SQLite", "评测门禁"],
+    sourceUrl: "https://github.com/Zzy-min/qling",
+    featured: true,
+    takeaways: [
+      "Agent 运行态必须区分 succeeded / paused / exhausted / failed / canceled 显式终态，未完成任务绝不能伪装为成功",
+      "SQLite 原子落盘配合 Checkpoint 与失败上下文保留，是终端断开后可靠恢复的前提",
+      "v2.0.0 将不变量 I1-I8 纳入 PBT 属性测试，并用 Docker 无头容器跑通 SWE-bench 与 OSWorld 评测回路"
+    ],
+    relatedProjectSlugs: ["qling"],
+    sections: [
+      {
+        heading: "为什么 v1.5.0 之后还要做全栈加固",
+        body: "轻灵在 v1.5.0 完成了 GitHub Release、npm、WinGet（PR #494170）与 Scoop 四渠道分发，统一了 CLI、流式 TUI 与 Electron Desktop 控制面。但真实长周期编码与桌面自动化任务很快暴露出更高要求：终端意外断开、容器认证失败或模型工具调用中断时，状态不能损坏，更不能把半成品任务标记为完成。"
+      },
+      {
+        heading: "SQLite 持久化、显式终态与不变量门禁",
+        body: "运行时将对话、Checkpoint、权限策略、任务状态与结构化 trace 默认写入本地 SQLite，关键状态转换受原子写入锁与不变量 I1-I8 约束。配合分域结果判定 v3，对 coding、computer_use、research 与 document 四类产出分别校验完工证据。"
+      },
+      {
+        heading: "容器化 SWE-bench 与 OSWorld 闭环验证",
+        body: "12 月的迭代重点放在真实基准评测的稳定性上：在 Docker 守护进程可达性校验、无头测试失败文本捕获、时间预算收尾与认证 fail-fast 落地后，评测脚本不再静默卡死，每一次改动都能通过单元测试、冒烟测试与容器轨迹复查。"
+      }
+    ]
+  },
+  {
+    slug: "codex-router-eight-prs-retrospective",
+    title: "为 3.9k★ 开源项目 codex-router 合入 8 个 PR：Responses SSE 保真、有界重试与 Windows ACL 实践",
+    summary: "梳理为 duolahypercho/codex-router 贡献 8 个已合并 PR（#178–#376）的工程细节：如何修补流式工具调用丢失、设计 30s/1MiB 有界重试并加固 Windows 安全运维。",
+    featuredReason: "开源协作一手复盘：8 个真实 PR 涵盖协议解析、有界重试与 Windows 权限安全。",
+    publishedAt: "2026-12-03",
+    tags: ["codex-router", "SSE", "Windows ACL", "开源贡献"],
+    sourceUrl: "https://github.com/duolahypercho/codex-router/pulls?q=is%3Apr+author%3AZzy-min+is%3Amerged",
+    featured: true,
+    takeaways: [
+      "外部模型兼容不仅是换 Base URL，更要处理浮点形式整数强转（#178）与 SSE 尾部增量块解析（#264）",
+      "面向模型未触发工具调用的降级重试必须有严格边界：工具门控、首答保留与 30 秒 / 1 MiB 上限（#295）",
+      "Windows 桌面工具链必须把私密文件 ACL 最小权限（#374）与计划任务托盘启停验证（#375）当成一等公民"
+    ],
+    relatedProjectSlugs: ["codex-router"],
+    sections: [
+      {
+        heading: "协议兼容：别让工具调用丢在流式分块边界",
+        body: "接入 Grok 等外部 Provider 时，Codex 的整数 Schema 校验会因为上游输出 1.0 这样的浮点形式整数而直接报错（#178）；而在 Responses SSE 转发链路中，function_call、custom_tool_call 的参数增量与尾部数据块若未在状态机末尾完整冲刷，就会导致工具调用凭空消失（#264）。"
+      },
+      {
+        heading: "有界重试：给推理偶发空转加一条安全护栏",
+        body: "针对 Grok 推理结束却未产生预期工具调用的场景，#295 设计了严格受控的一次有界重试：只有通过工具门控才允许重放，保留首答兜底，并设置 30 秒超时与 1 MiB 体积上限，同时合并 token 用量、写入结构化日志并提供关闭开关。"
+      },
+      {
+        heading: "Windows 安全运维与托盘产品体验",
+        body: "在桌面端与本地路由进程侧，#374 重构了私密文件的 Windows ACL 设置与校验逻辑，确保仅当前用户拥有访问权限；#375 强化了计划任务托盘启停、超时保护与状态校验；#308 与 #376 则补齐了托盘自定义图标、纯图标模式以及按 Provider 稳定分组的模型选择器。"
+      }
+    ]
+  },
+  {
     slug: "deepseek-harness-guide",
     title: "DeepSeek Harness 实践指南：从安装到自写插件，吃透「一切皆插件」",
     summary: "面向动手党的 DeepSeek Harness 教程：一键启动、工作区与权限、四种模式选型、Cordis 插件树与模型工具实战。",

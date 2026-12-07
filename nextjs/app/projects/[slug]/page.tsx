@@ -124,7 +124,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
       <CaseSection index={nextSectionIndex()} label="验证证据">
         <div className="divide-y divide-zinc-200 border-y border-zinc-200">
           {project.verification?.map((evidence) => (
-            <a className="grid gap-2 py-5 transition-colors hover:text-blue-600 md:grid-cols-[11rem_1fr_auto]" href={evidence.url} key={evidence.url} rel="noreferrer" target="_blank">
+            <a className="grid gap-2 py-5 transition-colors hover:text-blue-600 md:grid-cols-[11rem_1fr_auto]" href={evidence.url} key={evidence.url} rel="noopener noreferrer" target="_blank">
               <strong className="font-semibold text-zinc-950">{evidence.label}</strong>
               <span className="text-zinc-600">{evidence.description}</span>
               <span aria-hidden className="text-zinc-900 font-bold">↗</span>

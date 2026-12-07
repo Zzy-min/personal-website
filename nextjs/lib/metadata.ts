@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { siteData } from '@/lib/data';
 
 export const SITE_URL = siteData.site.domain.replace(/\/$/, '');
-export const OG_IMAGE = '/og-card.svg';
+export const OG_IMAGE = '/og-card.png';
 
 export function createPageMetadata(title: string, description: string, path = '/'): Metadata {
   const canonical = path === '/' ? '/' : `${path.replace(/\/$/, '')}/`;

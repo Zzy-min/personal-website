@@ -141,8 +141,8 @@ export const sourceData: SiteConfig = {
     name: "张子阳的个人网站",
     domain: "https://qling.it.com",
     github: "https://github.com/Zzy-min",
-    blog: "https://blog.csdn.net/Zzydzyg0618?spm=1000.2115.3001.5343",
-    resume: "/张子阳-AI-Agent开发实习生-20261207.pdf"
+    blog: "https://blog.csdn.net/Zzydzyg0618",
+    resume: "/resume.pdf"
   },
   profile: {
     name: "张子阳",
@@ -434,8 +434,8 @@ export const sourceData: SiteConfig = {
       ],
       featuredOrder: null,
       stack: ["CSDN", "Java", "知识管理"],
-      githubUrl: "https://blog.csdn.net/Zzydzyg0618?spm=1000.2115.3001.5343",
-      demoUrl: "https://blog.csdn.net/Zzydzyg0618?spm=1000.2115.3001.5343",
+      githubUrl: "https://blog.csdn.net/Zzydzyg0618",
+      demoUrl: "https://blog.csdn.net/Zzydzyg0618",
       featured: false,
       updatedAt: "2026-01-31",
       status: "持续更新"
@@ -782,7 +782,7 @@ export const sourceData: SiteConfig = {
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Zzy-min" },
-    { label: "CSDN", href: "https://blog.csdn.net/Zzydzyg0618?spm=1000.2115.3001.5343" },
+    { label: "CSDN", href: "https://blog.csdn.net/Zzydzyg0618" },
     { label: "Email", href: "mailto:zzy19812007@gmail.com" }
   ]
 };

@@ -7,24 +7,37 @@ import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: {
-    default: siteData.profile.name + ' 的个人网站',
-    template: `%s | ${siteData.profile.name} 的个人网站`,
+    default: '张子阳 | AI Agent 与全栈工程作品集',
+    template: '%s | 张子阳',
   },
   description: siteData.profile.positioning,
   metadataBase: new URL(siteData.site.domain),
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': '/rss.xml',
+    },
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '32x32' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
   manifest: '/manifest.webmanifest',
   openGraph: {
-    title: siteData.profile.name + ' 的个人网站',
+    title: '张子阳 | AI Agent 与全栈工程作品集',
     description: siteData.profile.positioning,
     url: siteData.site.domain,
-    siteName: siteData.profile.name + ' 的个人网站',
+    siteName: '张子阳 | AI Agent 与全栈工程作品集',
     locale: 'zh_CN',
     type: 'website',
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: '张子阳的开发者作品集' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteData.site.name,
+    title: '张子阳 | AI Agent 与全栈工程作品集',
     description: siteData.profile.positioning,
     images: [OG_IMAGE],
   },
@@ -49,7 +62,12 @@ export default function RootLayout({
       name: siteData.profile.name,
       url: siteData.site.domain,
       jobTitle: 'AI 应用开发者',
-      sameAs: [siteData.site.github, siteData.site.blog],
+      sameAs: [
+        siteData.site.github,
+        siteData.site.blog,
+        'https://www.npmjs.com/package/@qlingzzy/qling',
+        'https://www.youtube.com/watch?v=wFz6Qis-V9M',
+      ],
     },
     {
       '@context': 'https://schema.org',

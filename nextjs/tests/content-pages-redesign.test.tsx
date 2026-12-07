@@ -142,7 +142,7 @@ describe('content page redesign plan', () => {
 
     expect(
       screen.getByRole('img', { name: '张子阳 AI Agent 开发实习生简历预览' })
-    ).toHaveAttribute('src', '/张子阳-AI-Agent开发实习生-20261207-preview.jpg');
+    ).toHaveAttribute('src', '/resume-preview.jpg');
     expect(container.querySelector('object[type="application/pdf"]')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: '打开 PDF 原文件' })).toHaveAttribute(
       'href',

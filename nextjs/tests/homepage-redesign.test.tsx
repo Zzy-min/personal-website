@@ -157,4 +157,14 @@ describe('homepage redesign plan', () => {
       '/projects/codex-router/architecture.svg',
     ]);
   });
+
+  test('homepage routes recent onsite essays internally and exposes one-click email copy buttons', () => {
+    render(<HomePage />);
+
+    const essayLink = screen.getByRole('link', {
+      name: /轻灵 Qling v1\.5 → v2\.0 复盘/,
+    });
+    expect(essayLink).toHaveAttribute('href', '/blog/qling-v2-hardening-and-eval');
+    expect(screen.getByRole('button', { name: /复制邮箱 zzy19812007@gmail\.com/ })).toBeInTheDocument();
+  });
 });

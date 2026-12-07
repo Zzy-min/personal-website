@@ -43,7 +43,8 @@ describe('portfolio content model', () => {
   });
 
   it('stays synchronized with 2026-12 GitHub repositories and the current resume asset', () => {
-    expect(siteData.site.resume).toBe('/张子阳-AI-Agent开发实习生-20261207.pdf');
+    expect(siteData.site.resume).toBe('/resume.pdf');
+    expect(siteData.site.blog).not.toContain('?spm=');
 
     const voling = siteData.projects.find((project) => project.slug === 'voling');
     expect(voling?.stack).toContain('微信原生小程序');
@@ -56,6 +57,9 @@ describe('portfolio content model', () => {
     const codexRouter = siteData.projects.find((project) => project.slug === 'codex-router');
     expect(codexRouter?.summary).toContain('#178');
     expect(codexRouter?.summary).toContain('#376');
+
+    expect(siteData.posts.some((post) => post.slug === 'qling-v2-hardening-and-eval')).toBe(true);
+    expect(siteData.posts.some((post) => post.slug === 'codex-router-eight-prs-retrospective')).toBe(true);
   });
 
   it('provides six complete onsite article summaries', () => {

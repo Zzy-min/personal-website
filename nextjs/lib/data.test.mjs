@@ -47,7 +47,7 @@ test('recruiter-facing profile keeps the honest skill boundary and current conta
   });
   expect(siteData.profile.additionalEmails).toEqual(['zzy19812007@gmail.com']);
   expect(siteData.profile.skills).toEqual(['Java', 'Python', 'TypeScript', 'AI Agent 开发', 'FastAPI / Redis', '微信原生小程序 / React']);
-  expect(siteData.site.resume).toBe('/张子阳-AI-Agent开发实习生-20261207.pdf');
+  expect(siteData.site.resume).toBe('/resume.pdf');
   expect(siteData.site.domain).toBe('https://qling.it.com');
   expect(siteData.navigation).toEqual([
     { label: '首页', href: '/' },
