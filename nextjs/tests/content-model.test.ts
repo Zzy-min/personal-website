@@ -18,6 +18,10 @@ describe('portfolio content model', () => {
       expect(project.verification?.length).toBeGreaterThanOrEqual(2);
       expect(project.contributions?.length).toBeGreaterThanOrEqual(2);
       expect(project.aiContribution?.owned.length).toBeGreaterThanOrEqual(1);
+      expect(project.challenges?.length).toBeGreaterThanOrEqual(1);
+      expect(project.summary).not.toContain('`');
+      expect(project.problem).not.toContain('`');
+      expect(project.outcome).not.toContain('`');
       if (project.architecture) expect(project.architecture.alt.trim()).not.toBe('');
       if (['xiangqi-arena', 'qling'].includes(project.slug!)) {
         expect(project.challenges?.length).toBeGreaterThanOrEqual(1);
@@ -36,6 +40,22 @@ describe('portfolio content model', () => {
         expect(() => new URL(evidence.url)).not.toThrow();
       }
     }
+  });
+
+  it('stays synchronized with 2026-12 GitHub repositories and the current resume asset', () => {
+    expect(siteData.site.resume).toBe('/张子阳-AI-Agent开发实习生-20261207.pdf');
+
+    const voling = siteData.projects.find((project) => project.slug === 'voling');
+    expect(voling?.stack).toContain('微信原生小程序');
+    expect(voling?.summary).not.toContain('Taro');
+
+    const insight = siteData.projects.find((project) => project.slug === 'qling-crossborder-insight');
+    expect(insight?.stack).not.toContain('FastAPI');
+    expect(insight?.stack).toContain('Node.js');
+
+    const codexRouter = siteData.projects.find((project) => project.slug === 'codex-router');
+    expect(codexRouter?.summary).toContain('#178');
+    expect(codexRouter?.summary).toContain('#376');
   });
 
   it('provides six complete onsite article summaries', () => {

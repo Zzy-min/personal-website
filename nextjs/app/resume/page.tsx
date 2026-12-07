@@ -8,7 +8,10 @@ export default function ResumePage() {
       <section className="content-card mb-8 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
         <div>
           <Badge>PDF 简历</Badge>
-          <h1 className="mt-3 text-3xl font-bold text-zinc-950 md:text-4xl">张子阳 · AI 应用开发实习生</h1>
+          <h1 className="mt-3 text-3xl font-bold text-zinc-950 md:text-4xl">张子阳 · AI Agent 开发实习生</h1>
+          <p className="mt-2 text-sm font-medium text-zinc-600">
+            郑州轻工业大学 · 软件工程（大二） · 第 17 届蓝桥杯 Java 省赛二等奖 · 2026 年 12 月更新
+          </p>
         </div>
         <Button href={siteData.site.resume} download>
           下载 PDF 简历
@@ -21,12 +24,12 @@ export default function ResumePage() {
             {/* The generated preview avoids browser-specific PDF plugin failures. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              alt="张子阳 AI 应用开发实习生简历预览"
+              alt="张子阳 AI Agent 开发实习生简历预览"
               className="h-auto w-full"
               decoding="async"
-              height="1871"
-              src="/张子阳-AI-Agent实习生-20260725-v3-preview.jpg"
-              width="1325"
+              height="2105"
+              src="/张子阳-AI-Agent开发实习生-20261207-preview.jpg"
+              width="1490"
             />
           </div>
           <figcaption className="flex flex-col gap-3 px-1 pb-1 pt-6 text-sm text-zinc-600 sm:flex-row sm:items-center sm:justify-between">

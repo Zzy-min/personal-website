@@ -7,12 +7,12 @@ const priorityTiers = [
   {
     code: "TIER 01",
     label: "核心代表作",
-    items: "Voling 日记 · 轻灵 Qling CLI",
+    items: "Voling 日记 · 轻灵 Qling",
   },
   {
     code: "TIER 02",
     label: "重点参与开源维护",
-    items: "codex-router · antigravity-oauth",
+    items: "codex-router (3.9k+★ / 8 PRs) · antigravity-oauth",
   },
   {
     code: "TIER 03",
@@ -66,8 +66,8 @@ export default function HomePage() {
 
         <div className="project-list space-y-5">
           {spotlightProjects.map((project, index) => {
-            const previewSrc = project.screenshots?.[0]?.src ?? project.architecture?.image;
-            const previewAlt = project.screenshots?.[0]?.alt ?? project.architecture?.alt ?? `${project.title} 架构与验证预览`;
+            const previewSrc = project.architecture?.image ?? project.screenshots?.[0]?.src;
+            const previewAlt = project.architecture?.alt ?? project.screenshots?.[0]?.alt ?? `${project.title} 架构与验证预览`;
 
             return (
               <article key={project.title} className="project-row group">

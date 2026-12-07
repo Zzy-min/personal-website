@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/Button";
 import { SiteLink } from "@/components/ui/SiteLink";
 
 const engineeringPillars = [
-  "Local-First 状态机与断点恢复",
-  "多模型 OAuth PKCE 与流式协议网关",
+  "Local-First Agent 状态机与断点恢复",
+  "Responses SSE 协议转换与有界重试",
   "可追溯证据契约与自动化评测门禁",
 ];
 
@@ -15,7 +15,7 @@ export function Hero() {
         <div className="hero-copy">
           <div className="availability">
             <span aria-hidden="true" />
-            正在寻找 AI Agent / 全栈工程实习与实践机会
+            正在寻找 AI Agent 开发实习机会 · 软件工程本科（大二）
           </div>
 
           <h1 className="hero-title" aria-label={siteData.profile.headline}>
@@ -62,6 +62,10 @@ export function Hero() {
 
           <dl>
             <div>
+              <dt>教育与荣誉</dt>
+              <dd>郑州轻工业大学 · 蓝桥杯 Java 省赛二等奖</dd>
+            </div>
+            <div>
               <dt>位置</dt>
               <dd>{siteData.profile.location}</dd>
             </div>
@@ -71,7 +75,7 @@ export function Hero() {
             </div>
             <div>
               <dt>常用语言</dt>
-              <dd>TypeScript · Java · Python · C</dd>
+              <dd>Java · Python · TypeScript · C</dd>
             </div>
           </dl>
         </aside>

@@ -4,11 +4,25 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import AboutPage from '@/app/about/page';
 import BlogPage from '@/app/blog/page';
 import ProjectsPage from '@/app/projects/page';
+import ProjectCasePage from '@/app/projects/[slug]/page';
 import ResumePage from '@/app/resume/page';
 import TimelinePage from '@/app/timeline/page';
 import { siteData } from '@/lib/data';
 
 describe('content page redesign plan', () => {
+  test('project case study pages number rendered sections sequentially with no skipped indices', async () => {
+    for (const slug of ['voling', 'qling', 'codex-router', 'xiangqi-arena', 'qling-crossborder-insight', 'studyloop']) {
+      const element = await ProjectCasePage({ params: Promise.resolve({ slug }) });
+      const { container, unmount } = render(element);
+      const labels = [...container.querySelectorAll('.case-label')].map(
+        (node) => (node.textContent ?? '').split('/')[0].trim()
+      );
+      const expected = labels.map((_, idx) => String(idx + 1).padStart(2, '0'));
+      expect(labels).toEqual(expected);
+      unmount();
+    }
+  });
+
   test('projects page presents featured case studies before the full archive', () => {
     const { container } = render(<ProjectsPage />);
     const text = container.textContent ?? '';
@@ -127,8 +141,8 @@ describe('content page redesign plan', () => {
     const { container } = render(<ResumePage />);
 
     expect(
-      screen.getByRole('img', { name: '张子阳 AI 应用开发实习生简历预览' })
-    ).toHaveAttribute('src', '/张子阳-AI-Agent实习生-20260725-v3-preview.jpg');
+      screen.getByRole('img', { name: '张子阳 AI Agent 开发实习生简历预览' })
+    ).toHaveAttribute('src', '/张子阳-AI-Agent开发实习生-20261207-preview.jpg');
     expect(container.querySelector('object[type="application/pdf"]')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: '打开 PDF 原文件' })).toHaveAttribute(
       'href',

@@ -45,11 +45,12 @@ describe('SEO endpoints', () => {
 describe('public resume assets', () => {
   it('keeps only the current resume and preview', () => {
     const names = fs.readdirSync(publicDir);
-    expect(names).toContain('张子阳-AI-Agent实习生-20260725-v3.pdf');
-    expect(names).toContain('张子阳-AI-Agent实习生-20260725-v3-preview.png');
+    expect(names).toContain('张子阳-AI-Agent开发实习生-20261207.pdf');
+    expect(names).toContain('张子阳-AI-Agent开发实习生-20261207-preview.jpg');
+    expect(names.some((name) => name.includes('20260725-v3'))).toBe(false);
     expect(names.some((name) => name.includes('MagicCV'))).toBe(false);
     expect(names.filter((name) => name.endsWith('.pdf'))).toEqual([
-      '张子阳-AI-Agent实习生-20260725-v3.pdf',
+      '张子阳-AI-Agent开发实习生-20261207.pdf',
     ]);
   });
 });

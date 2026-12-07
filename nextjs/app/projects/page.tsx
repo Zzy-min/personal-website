@@ -116,6 +116,17 @@ export default function ProjectsPage() {
 
               <p className="mt-3.5 text-lg leading-relaxed text-zinc-700">{project.summary}</p>
 
+              {(project.architecture?.image ?? project.screenshots?.[0]?.src) && (
+                <div className="mt-5 overflow-hidden rounded-xl border border-zinc-200 bg-[#f4f1e8]/60 p-2 shadow-subtle">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt={project.architecture?.alt ?? project.screenshots?.[0]?.alt ?? `${project.title} 架构预览`}
+                    className="aspect-[16/7] w-full rounded-lg object-contain"
+                    src={project.architecture?.image ?? project.screenshots?.[0]?.src}
+                  />
+                </div>
+              )}
+
               {project.role && (
                 <p className="mt-3 rounded-lg border border-zinc-200/80 bg-[#fafaf8] px-4 py-2.5 text-sm font-medium text-zinc-800">
                   <strong className="font-mono text-xs uppercase tracking-wider text-[#285943] mr-2">ROLE / 职责边界</strong>

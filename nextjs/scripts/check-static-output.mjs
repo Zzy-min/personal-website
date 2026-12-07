@@ -14,7 +14,7 @@ const walk = (dir) => {
 };
 walk(outDir);
 
-const forbidden = ['MagicCV', '20260725-v2.pdf', '20260725.pdf', 'Agent实习生.pdf', 'personal-website-beige-omega.vercel.app', 'qingqing', '轻青'];
+const forbidden = ['MagicCV', '20260725-v3', '20260725-v2.pdf', '20260725.pdf', 'Agent实习生.pdf', 'personal-website-beige-omega.vercel.app', 'qingqing', '轻青'];
 const names = files.map((file) => relative(outDir, file).replaceAll('\\', '/'));
 for (const token of forbidden) {
   if (names.some((name) => name.includes(token))) throw new Error(`发现禁止发布资产: ${token}`);

@@ -23,6 +23,11 @@ export default function AboutPage() {
                   <div className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-zinc-500">角色</div>
                   <div className="mt-1 text-base font-bold text-zinc-950">{siteData.profile.role}</div>
                 </div>
+                <div className="rounded-button border border-zinc-200 bg-zinc-50 p-3.5">
+                  <div className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-zinc-500">教育与荣誉</div>
+                  <div className="mt-1 text-sm font-bold text-zinc-950">郑州轻工业大学 · 软件工程（大二）</div>
+                  <div className="mt-0.5 text-xs font-medium text-zinc-600">第 17 届蓝桥杯全国软件和信息技术专业人才大赛 Java 省赛二等奖</div>
+                </div>
                 <div className="flex items-center gap-2.5 text-zinc-700 px-1">
                   <MapPin aria-hidden="true" size={17} strokeWidth={2} className="text-zinc-900 flex-shrink-0" />
                   <span className="font-semibold text-zinc-900">{siteData.profile.location}</span>

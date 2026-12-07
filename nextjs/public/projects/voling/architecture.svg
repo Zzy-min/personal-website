@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
   <title id="t">Voling 日记全栈与幂等会话架构</title>
-  <desc id="d">Taro 微信小程序与 React 19 Web 经由 FastAPI 会话并发锁与幂等网关调度大模型，生成结构化日记、语义配图与长期记忆画像</desc>
+  <desc id="d">微信原生小程序与 React 19 Web 经由 FastAPI 会话并发锁与幂等网关及 Redis/ARQ 调度大模型，生成结构化日记、语义配图与长期记忆画像</desc>
   <rect width="1200" height="520" fill="#f4f1e8"/>
   <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
     <!-- Top header bar -->
@@ -9,9 +9,9 @@
 
     <!-- Column 1: Clients -->
     <rect x="60" y="110" width="230" height="145" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="2.5"/>
-    <text x="175" y="158" fill="#1f2923" font-size="22" font-weight="700" text-anchor="middle">Taro 微信小程序</text>
-    <text x="175" y="192" fill="#52525b" font-size="15" text-anchor="middle">语音/文字录入 · 本地草稿</text>
-    <text x="175" y="218" fill="#285943" font-size="14" font-family="Consolas, monospace" text-anchor="middle">Retry &amp; Draft Guard</text>
+    <text x="175" y="158" fill="#1f2923" font-size="22" font-weight="700" text-anchor="middle">微信原生小程序</text>
+    <text x="175" y="192" fill="#52525b" font-size="15" text-anchor="middle">TypeScript · WXML · 录音重试</text>
+    <text x="175" y="218" fill="#285943" font-size="14" font-family="Consolas, monospace" text-anchor="middle">RecorderManager &amp; Draft Guard</text>
 
     <rect x="60" y="295" width="230" height="145" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="2.5"/>
     <text x="175" y="343" fill="#1f2923" font-size="22" font-weight="700" text-anchor="middle">React 19 Web 端</text>
@@ -26,7 +26,7 @@
     <text x="505" y="274" fill="#52525b" font-size="16" text-anchor="middle">• Session Lock 防并发重入</text>
     <text x="505" y="304" fill="#52525b" font-size="16" text-anchor="middle">• 幂等键校验防弱网重复写</text>
     <text x="505" y="334" fill="#52525b" font-size="16" text-anchor="middle">• 空响应 / 超时优雅降级兜底</text>
-    <text x="505" y="372" fill="#8a6838" font-size="14" font-family="Consolas, monospace" text-anchor="middle">SQLAlchemy + Transactional Store</text>
+    <text x="505" y="372" fill="#8a6838" font-size="14" font-family="Consolas, monospace" text-anchor="middle">SQLAlchemy + Redis / ARQ Queue</text>
 
     <!-- Column 3: AI & Long-term Memory -->
     <rect x="725" y="105" width="415" height="150" rx="14" fill="#fffdf7" stroke="#285943" stroke-width="2.5"/>

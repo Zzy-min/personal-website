@@ -144,4 +144,17 @@ describe('homepage redesign plan', () => {
 
     expect(screen.queryByText('可直接在线浏览，也可以下载 PDF 后离线查看。')).not.toBeInTheDocument();
   });
+
+  test('homepage spotlight rows render unified architectural diagrams for all top-3 priority projects', () => {
+    const { container } = render(<HomePage />);
+    const spotlightImages = [...container.querySelectorAll('.project-list img')].map((img) =>
+      img.getAttribute('src')
+    );
+
+    expect(spotlightImages).toEqual([
+      '/projects/voling/architecture.svg',
+      '/projects/qling/architecture.svg',
+      '/projects/codex-router/architecture.svg',
+    ]);
+  });
 });

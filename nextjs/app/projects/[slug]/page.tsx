@@ -41,6 +41,9 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
     codeRepository: project.githubUrl,
   };
 
+  let sectionCounter = 0;
+  const nextSectionIndex = () => String(++sectionCounter).padStart(2, "0");
+
   return (
     <article className="mx-auto min-h-screen max-w-6xl px-4 py-14">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} type="application/ld+json" />
@@ -79,23 +82,23 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
         </div>
       </header>
 
-      <CaseSection index="01" label="项目概览与状态">
+      <CaseSection index={nextSectionIndex()} label="项目概览与状态">
         <p className="text-lg leading-8 text-zinc-900 font-medium">{project.outcome}</p>
       </CaseSection>
-      <CaseSection index="02" label="要解决的问题">
+      <CaseSection index={nextSectionIndex()} label="要解决的问题">
         <p className="text-lg leading-8 text-zinc-700">{project.problem}</p>
       </CaseSection>
-      <CaseSection index="03" label="我的职责">
+      <CaseSection index={nextSectionIndex()} label="我的职责">
         <p className="text-lg leading-8 font-semibold text-zinc-950">{project.role}</p>
         <ul className="case-list mt-6">{project.contributions?.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}</ul>
       </CaseSection>
-      <CaseSection index="04" label="AI 参与边界">
+      <CaseSection index={nextSectionIndex()} label="AI 参与边界">
         <div className="grid gap-8 md:grid-cols-2">
           <Boundary title="AI 辅助" items={project.aiContribution?.assisted ?? []}/>
           <Boundary title="由我负责" items={project.aiContribution?.owned ?? []}/>
         </div>
       </CaseSection>
-      {project.architecture && <CaseSection index="05" label="系统架构">
+      {project.architecture && <CaseSection index={nextSectionIndex()} label="系统架构">
         {project.architecture && (
           <figure className="overflow-hidden rounded-xl border border-zinc-200 bg-white p-2 shadow-subtle">
             <img alt={project.architecture.alt} className="w-full rounded-lg" src={project.architecture.image}/>
@@ -103,10 +106,10 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
           </figure>
         )}
       </CaseSection>}
-      <CaseSection index="06" label="关键实现">
+      <CaseSection index={nextSectionIndex()} label="关键实现">
         <ul className="case-list">{project.highlights.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}</ul>
       </CaseSection>
-      {!!project.challenges?.length && <CaseSection index="07" label="一次真实问题与修复">
+      {!!project.challenges?.length && <CaseSection index={nextSectionIndex()} label="一次真实问题与修复">
         {project.challenges?.map((challenge) => (
           <div className="challenge-flow" key={challenge.problem}>
             {[["问题", challenge.problem], ["排查", challenge.investigation], ["修复", challenge.fix], ["结果", challenge.result]].map(([label, text]) => (
@@ -118,7 +121,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
           </div>
         ))}
       </CaseSection>}
-      <CaseSection index="08" label="验证证据">
+      <CaseSection index={nextSectionIndex()} label="验证证据">
         <div className="divide-y divide-zinc-200 border-y border-zinc-200">
           {project.verification?.map((evidence) => (
             <a className="grid gap-2 py-5 transition-colors hover:text-blue-600 md:grid-cols-[11rem_1fr_auto]" href={evidence.url} key={evidence.url} rel="noreferrer" target="_blank">
@@ -129,7 +132,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
           ))}
         </div>
       </CaseSection>
-      {!!project.screenshots?.length && <CaseSection index="09" label="截图与运行记录">
+      {!!project.screenshots?.length && <CaseSection index={nextSectionIndex()} label="截图与运行记录">
         <div className="grid gap-8 md:grid-cols-2">
           {project.screenshots?.map((shot) => (
             <figure className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-subtle" key={shot.src}>
@@ -142,7 +145,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<{ sl
           ))}
         </div>
       </CaseSection>}
-      <CaseSection index="10" label="继续验证">
+      <CaseSection index={nextSectionIndex()} label="继续验证">
         <div className="flex flex-wrap gap-3.5">
           <Button href={project.githubUrl} external>查看源码</Button>
           <Button href={project.demoUrl} external variant="secondary">打开项目</Button>

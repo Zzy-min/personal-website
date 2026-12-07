@@ -142,15 +142,15 @@ export const sourceData: SiteConfig = {
     domain: "https://qling.it.com",
     github: "https://github.com/Zzy-min",
     blog: "https://blog.csdn.net/Zzydzyg0618?spm=1000.2115.3001.5343",
-    resume: "/张子阳-AI-Agent实习生-20260725-v3.pdf"
+    resume: "/张子阳-AI-Agent开发实习生-20261207.pdf"
   },
   profile: {
     name: "张子阳",
     role: "软件工程学生 / AI 应用开发者",
     headline: "把想法做成能运行、能验证的项目",
-    positioning: "专注 AI Agent 工具链、多模型路由网关与全栈应用交付，用 TypeScript、Java 与 Python 把产品想法推进为可运行、可测试、可持续迭代的真实工程。",
+    positioning: "郑州轻工业大学软件工程大二学生（第 17 届蓝桥杯 Java 省赛二等奖），专注 AI Agent 工具链、多模型路由网关与全栈应用交付，用 Java、Python 与 TypeScript 把产品想法推进为可运行、可测试、可持续迭代的真实工程。",
     intro:
-      "这里集中呈现我的代表项目（Voling 日记、轻灵 Qling CLI）、重点参与维护的开源网关（codex-router）以及线上生产系统与跨端工程（轻·棋局 XiangqiArena、Qling 出海智察、StudyLoop），每一项均附带公开源码、架构链路与真实验收证据。",
+      "这里集中呈现我的代表项目（Voling 日记、轻灵 Qling）、重点参与维护的开源网关（codex-router，8 个 PR 已合并）以及线上生产系统与跨端工程（轻·棋局 XiangqiArena、Qling 出海智察、StudyLoop），每一项均附带公开源码、架构链路与真实验收证据。",
     location: "河南郑州",
     email: {
       user: "2293822701",
@@ -158,23 +158,23 @@ export const sourceData: SiteConfig = {
     },
     additionalEmails: ["zzy19812007@gmail.com"],
     currentFocus: [
-      "AI Agent 终端工具链与本地优先（Local-First）状态机",
-      "多模型 OAuth 2.0 PKCE 认证与流式协议网关（codex-router）",
-      "证据契约校验（Citation Contract）与自动化回归门禁",
-      "TypeScript / Java / Python / Flutter 跨端全栈工程"
+      "AI Agent 终端/桌面工作台、SQLite 状态机与断点恢复（Qling）",
+      "多模型 Responses SSE 协议兼容、有界重试与 Windows 安全运维（codex-router）",
+      "可追溯证据契约校验（Citation Contract）与自动化回归门禁",
+      "Java（Undertow / PostgreSQL）/ Python（FastAPI / SQLAlchemy / Redis）/ TypeScript 全栈工程"
     ],
     strengths: [
-      "先定义需求边界、数据契约与验收门禁，再推进编码实现与跨端联调",
-      "通过会话锁、幂等校验、原子回滚和自动化评测解决并发与模型幻觉风险",
-      "坚持用公开仓库提交、包管理器分发（npm / WinGet）和线上真实站点交付结果"
+      "先定义需求边界、数据契约与验收门禁，再推进编码实现、自动化测试与真机联调",
+      "通过会话并发锁、幂等写入、有界重试与原子回滚解决并发竞态与模型调用不稳定问题",
+      "坚持用公开仓库提交、包管理器分发（npm / WinGet / Scoop）和线上真实站点交付结果"
     ],
     skills: [
-      "TypeScript",
       "Java",
       "Python",
-      "C",
+      "TypeScript",
       "AI Agent 开发",
-      "调试与测试"
+      "FastAPI / Redis",
+      "微信原生小程序 / React"
     ]
   },
   metrics: [
@@ -186,80 +186,80 @@ export const sourceData: SiteConfig = {
     ...recentProjects,
     {
       slug: "qling",
-      title: "轻灵 Qling CLI",
+      title: "轻灵 Qling",
       tier: "第一梯队 · 核心代表作",
-      deliverables: ["npm @qlingzzy/qling", "WinGet 官方源 Zzy-min.qling", "MCP 白名单治理"],
+      deliverables: ["v1.5.0 四渠道发布", "WinGet & Scoop 官方源", "CLI / TUI / Desktop"],
       summary:
-        "基于 TypeScript / Node.js 构建的本地优先终端编码 Agent（已发布至 npm 并合入微软官方 WinGet 软件源）。支持 MCP 网关工具白名单治理、Durable Missions 持久任务、Checkpoint/Resume 断点恢复、三层记忆系统与流式 TUI。",
+        "基于 TypeScript / Node.js / SQLite 构建的本地优先 AI Agent 工作台（CLI / 流式 TUI / Electron + React 桌面端），v1.5.0 已通过 GitHub Releases、npm（@qlingzzy/qling）、微软 WinGet（Zzy-min.qling）与 Scoop 四渠道正式分发，并持续推进 v2.0.0 全栈加固与基准评测。",
       problem:
-        "通用终端编码 Agent 往往耦合特定闭源云端，且在执行长周期多步骤编码任务时缺少本地断点恢复、MCP 外部工具权限隔离与确定性验证门禁。",
+        "通用 Agent CLI 往往将「模型输出完成」误判为任务完成，在长周期多步骤编码与桌面操作任务中缺少 SQLite 持久化、断点恢复、MCP 权限隔离、失败上下文保留与分域完工验收。",
       outcome:
-        "我独立完成架构设计、核心运行时研发与跨平台分发，支持 npm 全局安装与微软官方 `winget install Zzy-min.qling` 一键部署，落地 Pipeline 钩子、MCP 白名单治理与可恢复任务状态机。",
+        "我主导架构设计与核心运行时研发，实现 SQLite 会话持久化、Checkpoint/Resume、失败上下文保留、MCP/Skills/Hooks/ACP 扩展、Computer Use v3 后台画中画执行与分域结果判定 v3，并完成四渠道标准化发布及 SWE-bench / OSWorld 容器化评测闭环。",
       highlights: [
-        "发布至 npm（@qlingzzy/qling）并正式合入微软官方软件源（winget install Zzy-min.qling，PR #402294）",
-        "支持 Durable Missions 持久任务状态机与 Checkpoint / Resume 任意中断点恢复",
-        "内置 MCP 网关集成与细粒度工具白名单（Tool Whitelist）权限治理，阻断高危越权命令",
-        "三层记忆架构（工作记忆 / 长期记忆 / 自动整理）与原子状态落盘",
-        "Claude Code 风格流式 TUI 交互、7 种核心本地工具与实时 Token 预算监控"
+        "v1.5.0 全渠道发布：GitHub Release（内置 Node 便携包）、npm（@qlingzzy/qling）、WinGet（PR #494170）与 Scoop（Zzy-min/scoop-qling）",
+        "统一 CLI / 流式 TUI / Electron + React Desktop 控制面，基于 SQLite 持久化对话、权限、任务状态与结构化运行 trace",
+        "支持 Checkpoint、任务暂停与恢复、失败上下文保留及 Durable Missions 后台长任务，未完成任务绝不伪装为成功",
+        "支持本地 Markdown Skills、MCP 白名单网关、生命周期 Hooks、ACP 与 OpenAI 兼容模型接口，内置全生态凭据感知路由",
+        "Computer Use v3 后台可视化执行与分域结果判定 v3，并于 2026 年 12 月推进 v2.0.0 不变量加固（I1-I8 / PBT）及容器化 SWE-bench / OSWorld 评测"
       ],
       featuredOrder: 2,
-      stack: ["TypeScript", "Node.js", "AI Agent", "MCP", "CLI/TUI", "WinGet/npm"],
+      stack: ["TypeScript", "Node.js", "SQLite", "MCP", "Electron", "WinGet/npm/Scoop"],
       githubUrl: "https://github.com/Zzy-min/qling",
       demoUrl: "https://www.npmjs.com/package/@qlingzzy/qling",
       featured: true,
-      updatedAt: "2026-10-22",
-      status: "核心代表作 · 已入驻 npm & WinGet",
-      role: "我负责项目发起、Agent 运行时架构、MCP 安全治理、自动化测试与 npm / WinGet 跨平台发布。",
+      updatedAt: "2026-12-06",
+      status: "核心代表作 · v1.5.0 四渠道发布",
+      role: "我负责项目发起、Agent 运行时与 SQLite 状态机架构、MCP 安全治理、Desktop/Computer Use 研发、自动化评测与多渠道分发。",
       contributions: [
-        "设计并实现本地优先的 Agent Loop、Pipeline 钩子体系与三层分层记忆系统",
-        "研发 Durable Missions 持久任务、Checkpoint/Resume 断点恢复与 MCP 工具白名单策略",
-        "构建跨平台 CI 验证门禁，完成 npm 包发布与微软官方 microsoft/winget-pkgs 仓库合入"
+        "设计并实现本地优先 Agent Loop、Pipeline 钩子、SQLite 持久化、Checkpoint/Resume 与失败上下文保留机制",
+        "研发 MCP 工具白名单治理、Skills/Hooks/ACP 扩展体系、全生态凭据感知模型路由与 Electron Desktop 工作台",
+        "推进 v1.5.0 在 GitHub Releases、npm、WinGet（PR #494170）与 Scoop 发布，并搭建 v2.0.0 不变量 PBT 与容器化 SWE-bench 评测"
       ],
       aiContribution: {
         assisted: ["协助分析局部边缘用例、生成部分 CLI 参数解析与测试脚手架"],
-        owned: ["Agent 状态机架构、安全网关权限边界、断点恢复一致性、真实环境调试与官方源发布验收"]
+        owned: ["Agent 状态机架构、安全网关权限边界、断点恢复一致性、真实环境调试与四渠道发布验收"]
       },
       screenshots: [
-        { src: "/projects/qling/verification.svg", alt: "轻灵项目工程验证记录", caption: "仓库真实采用的测试、构建、恢复门禁与官方包分发验证链。", type: "terminal" }
+        { src: "/projects/qling/verification.svg", alt: "轻灵项目工程验证记录", caption: "仓库真实采用的单元测试、冒烟测试、恢复门禁与四渠道包分发验证链。", type: "terminal" }
       ],
-      architecture: { image: "/projects/qling/architecture.svg", alt: "轻灵 Agent Loop、MCP 工具治理与分层记忆架构图", description: "流式 TUI 进入 Pipeline 和 Agent Loop，经由 MCP 白名单网关调度工具，并将任务检查点与状态按层写入本地记忆。" },
+      architecture: { image: "/projects/qling/architecture.svg", alt: "轻灵 Agent Loop、SQLite 状态机与多端控制面架构图", description: "CLI / TUI / Electron Desktop 共享同一套 Agent 运行时内核，经由 MCP 白名单与凭据感知路由调度工具与模型，并将检查点与结构化 trace 写入本地 SQLite。" },
       challenges: [{
-        problem: "Windows 并发会话、长任务工具调用与中断恢复之间容易出现状态竞争和上下文损坏。",
-        investigation: "通过定向集成测试、临时沙箱目录与中断轨迹回放，定位非原子写入与流式事件乱序导致的恢复失败。",
-        fix: "加固安全网关与 MCP 工具白名单，引入原子写入锁、Checkpoint 快照校验与确定性恢复路径，并纳入 CI 门禁。",
-        result: "构建、定向测试、ci:check 与跨平台包安装（npm / WinGet）形成完整可复查的工程验证链。"
+        problem: "Windows 并发会话、长任务中断恢复与无头容器评测之间容易出现状态竞争、上下文丢失或认证失败阻塞。",
+        investigation: "通过单元测试、冒烟测试、结构化运行 trace 与容器化 SWE-bench 无头日志定位非原子写入与认证 fail-fast 缺失问题。",
+        fix: "加固安全网关与 MCP 工具白名单，引入原子写入锁、Checkpoint 快照校验、Docker 守护进程可达性检测与失败文本捕获。",
+        result: "形成单元测试、冒烟测试、PBT 不变量测试与四渠道包分发（GitHub / npm / WinGet / Scoop）完整可复查验证链。"
       }],
       verification: [
-        { label: "公开源码", description: "TypeScript 核心实现与版本演进记录", url: "https://github.com/Zzy-min/qling", kind: "source" },
-        { label: "npm 官方包", description: "@qlingzzy/qling 公开发布包", url: "https://www.npmjs.com/package/@qlingzzy/qling", kind: "demo" },
-        { label: "WinGet 官方合入", description: "microsoft/winget-pkgs PR #402294 (Zzy-min.qling)", url: "https://github.com/microsoft/winget-pkgs/pull/402294", kind: "commit" },
-        { label: "项目文档", description: "架构设计、MCP 治理与本地工作流说明", url: "https://github.com/Zzy-min/qling#readme", kind: "document" }
+        { label: "公开源码", description: "TypeScript 核心实现、Desktop 工作台与 v2.0.0 加固演进记录", url: "https://github.com/Zzy-min/qling", kind: "source" },
+        { label: "npm 官方包", description: "@qlingzzy/qling 公开发布包（v1.5.0）", url: "https://www.npmjs.com/package/@qlingzzy/qling", kind: "demo" },
+        { label: "WinGet 1.5.0 合入", description: "microsoft/winget-pkgs PR #494170 (Zzy-min.qling)", url: "https://github.com/microsoft/winget-pkgs/pull/494170", kind: "commit" },
+        { label: "Scoop Bucket", description: "Zzy-min/scoop-qling Windows 包管理仓库", url: "https://github.com/Zzy-min/scoop-qling", kind: "document" }
       ]
     },
     {
       slug: "xiangqi-arena",
       title: "轻·棋局 XiangqiArena",
       tier: "第三梯队 · 线上与多端工程",
-      deliverables: ["xiangqiarena.com 线上运行", "Java 11 + Undertow", "三棋引擎进程池"],
+      deliverables: ["xiangqiarena.com 线上运行", "Java 11 + Undertow", "10 项审计修复"],
       summary:
         "基于 Java 11 + 原生 Undertow HTTP/WebSocket + PostgreSQL 构建的三棋实时对战与 AI 复盘生产级 Web 平台（中国象棋 / 五子棋 / 围棋），通过 Cloudflare Worker/Tunnel 前门部署于 xiangqiarena.com。",
       problem:
-        "把中国象棋、五子棋与围棋的异构规则校验、低延迟双人房间同步以及高算力本地 AI 引擎（Pikafish / Rapfi / KataGo）收束到同一套高可用 Java 服务中，并兼顾桌面与手机端对局体验。",
+        "把中国象棋、五子棋与围棋的异构规则校验、低延迟双人房间同步以及高算力本地 AI 引擎（Pikafish / Rapfi / KataGo）收束到同一套高可用 Java 服务中，并在持续线上运行中消除棋盘抖动、规则弹窗重叠与移动端适配缺陷。",
       outcome:
-        "持续稳定运行于 xiangqiarena.com，完成双人实时对战、房间重开、断线重连与三大外部引擎进程池调度；支持走子高亮、将军播报、AI 异步复盘与 390px 移动端抽屉式适配。",
+        "持续稳定运行于 xiangqiarena.com，完成双人实时对战、房间重开、断线重连与三大外部引擎进程池调度；2026 年 11 月完成全站视觉与性能治理，批量修复 BUG-001 至 BUG-010 审计缺陷并消除落子棋盘尺寸抖动。",
       highlights: [
-        "Java 11 + 原生 Undertow 非阻塞 HTTP/WebSocket 服务 + HikariCP/PostgreSQL 持久化",
-        "中国象棋 / 五子棋 / 围棋统一站点结构与独立规则引擎边界",
+        "Java 11 + 原生 Undertow 非阻塞 HTTP/WebSocket 服务 + HikariCP/PostgreSQL 持久化（支持 H2 测试环境）",
+        "中国象棋 / 五子棋 / 围棋统一站点结构与独立规则引擎边界，完善象棋裁决与五子棋高清重绘",
         "外部引擎进程池调度与异步任务队列（Pikafish 象棋、Rapfi 五子棋、KataGo 围棋）",
         "Cloudflare Worker 前门 + Tunnel + Linux VPS 容器化可回滚部署链路",
-        "在线双人对战房间邀请、重开机制、走子路径高亮、战术播报与移动端适配"
+        "2026 年 11 月落地非遮挡悬浮规则胶囊、触感按钮升级、落子零抖动修复与 BUG-001 至 BUG-010 审计收敛"
       ],
       featuredOrder: 4,
-      stack: ["Java 11", "Undertow", "WebSocket", "PostgreSQL", "Cloudflare", "Engine Pool"],
+      stack: ["Java 11", "Undertow", "WebSocket", "PostgreSQL", "H2", "Engine Pool"],
       githubUrl: "https://github.com/Zzy-min/Chinese-chess",
       demoUrl: "https://www.xiangqiarena.com/",
       featured: true,
-      updatedAt: "2026-09-27",
+      updatedAt: "2026-11-27",
       status: "线上运行 · 持续迭代",
       role: "我负责项目发起、需求梳理、Java 后端与引擎池研发、Cloudflare/VPS 部署与跨端验收。",
       contributions: [
@@ -289,22 +289,60 @@ export const sourceData: SiteConfig = {
       ]
     },
     {
-      title: "轻灵 Trade (qling-trade)",
+      title: "Scoop Bucket for Qling (scoop-qling)",
       summary:
-        "基于 FastAPI + Next.js + DuckDB 构建的本地优先、规则驱动 A 股与 ETF 信号分析及仓位模拟工作台。",
-      problem: "个人量化分析常受限于零散脚本与不可复现的数据源，缺少兼顾本地高性能列式查询、明确规则回溯与风险边界控制的轻量工作台。",
-      outcome: "实现了基于 DuckDB 的本地行情存储与快速聚合、确定性规则信号扫描、仓位风控模拟与可视化复盘界面。",
+        "为轻灵 Qling 维护的 Windows Scoop 软件源仓库，提供内置便携 Node 环境的自动化版本清单与 Artifact Hash 对齐。",
+      problem: "Windows 命令行用户除 npm 与 WinGet 外，还需要免全局 Node 依赖的便携式 Scoop 安装通道。",
+      outcome: "完成 scoop-qling 公开 Bucket 搭建并随 v1.2.0 至 v1.5.0 持续同步更新清单与校验哈希。",
       highlights: [
-        "FastAPI + DuckDB 本地高性能列式数据存储与行情快照查询",
-        "可解释的规则驱动信号生成与历史区间回测",
-        "Next.js 交互式看板、仓位模拟与风险敞口提示"
+        "内置便携式 Node 运行时，免系统 Node 依赖",
+        "跟随 Qling 1.2.0 至 1.5.0 版本同步更新 Manifest",
+        "与 WinGet、npm、GitHub Release 构成四渠道分发矩阵"
       ],
       featuredOrder: null,
-      stack: ["Python", "FastAPI", "Next.js", "DuckDB", "TypeScript"],
+      stack: ["Scoop", "Windows", "Packaging", "Automation"],
+      githubUrl: "https://github.com/Zzy-min/scoop-qling",
+      demoUrl: "https://github.com/Zzy-min/scoop-qling",
+      featured: false,
+      updatedAt: "2026-12-01",
+      status: "持续维护"
+    },
+    {
+      title: "任务级提示词工程与 Agent 协作规范",
+      summary:
+        "沉淀 AI 协作开发中的任务拆解、验证门禁、AGENTS.md 规则设计与子代理委派规范（Prompt Engineering & Agent Mastery）。",
+      problem: "AI 辅助编程若缺少明确的验收边界与观察门禁，容易出现补丁式修改与未验证交付。",
+      outcome: "在 GitHub 开源任务级提示词工程守则与 Agent 操作规范，指导多项目自动化开发与回归验证。",
+      highlights: [
+        "把模糊需求转化为可验证的深任务与验收标准",
+        "明确先复现定位、后实施修改、再跑真实验证的工作流",
+        "沉淀可复用的 AGENTS.md、Skill 与子代理协作模板"
+      ],
+      featuredOrder: null,
+      stack: ["Prompt Engineering", "AI Agent", "Workflow", "AGENTS.md"],
+      githubUrl: "https://github.com/Zzy-min/prompt-engineering",
+      demoUrl: "https://github.com/Zzy-min/prompt-engineering",
+      featured: false,
+      updatedAt: "2026-12-01",
+      status: "已开源"
+    },
+    {
+      title: "轻灵 Trade (qling-trade)",
+      summary:
+        "基于 TypeScript 构建的本地优先（Local-First）A 股与 ETF 规划、模拟交易、确定性风控校验与复盘日志工作台。",
+      problem: "个人交易计划与复盘常受限于零散脚本与情绪化操作，缺少确定性风控规则校验与结构化交易日志。",
+      outcome: "实现了本地优先的 A 股 ETF 交易计划制定、模拟撮合、确定性风控检查与复盘日志记录工作台。",
+      highlights: [
+        "本地优先（Local-First）数据存储与交易计划管理",
+        "确定性风控规则校验与仓位边界提示",
+        "完整模拟交易记录与结构化复盘日志"
+      ],
+      featuredOrder: null,
+      stack: ["TypeScript", "Local-First", "Risk Checks"],
       githubUrl: "https://github.com/Zzy-min/qling-trade",
       demoUrl: "https://github.com/Zzy-min/qling-trade",
       featured: false,
-      updatedAt: "2026-10-12",
+      updatedAt: "2026-07-28",
       status: "已开源"
     },
     {
@@ -418,7 +456,7 @@ export const sourceData: SiteConfig = {
       githubUrl: "https://github.com/Zzy-min/personal-website",
       demoUrl: "https://qling.it.com",
       featured: false,
-      updatedAt: "2026-11-04",
+      updatedAt: "2026-12-07",
       status: "已上线"
     }
   ],
