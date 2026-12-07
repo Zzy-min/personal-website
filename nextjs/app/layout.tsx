@@ -18,6 +18,9 @@ export const metadata: Metadata = {
       'application/rss+xml': '/rss.xml',
     },
   },
+  verification: {
+    google: 'j8_26JKTQHL5HONTZXxBep7ok3TUYc1JUhVSGTOw-tg',
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
