@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: 'j8_26JKTQHL5HONTZXxBep7ok3TUYc1JUhVSGTOw-tg',
+    other: {
+      'msvalidate.01': 'F112A761376B92CBD8912A3D73CB883E',
+    },
   },
   icons: {
     icon: [
