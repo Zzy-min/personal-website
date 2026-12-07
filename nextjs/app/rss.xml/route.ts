@@ -1,3 +1,4 @@
+import { onsitePosts } from '@/lib/content/posts';
 import { siteData } from '@/lib/data';
 import { SITE_URL } from '@/lib/metadata';
 import { sortByDateDesc } from '@/lib/utils';
@@ -14,10 +15,10 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const posts = sortByDateDesc(siteData.posts, 'publishedAt');
+  const posts = sortByDateDesc(onsitePosts, 'publishedAt');
   const items = posts
     .map((post) => {
-      const link = post.slug ? `${SITE_URL}/blog/${post.slug}/` : post.sourceUrl;
+      const link = `${SITE_URL}/blog/${post.slug}/`;
       const pubDate = new Date(`${post.publishedAt}T00:00:00+08:00`).toUTCString();
       const categories = post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('');
       return `    <item>

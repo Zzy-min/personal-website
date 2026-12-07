@@ -1,4 +1,5 @@
 services:
   caddy:
     volumes:
-      - /opt/sites/personal-website/current:/srv/personal-website:ro
+      - /opt/sites/personal-website:/srv/personal-website-root:ro
+      - /opt/sites/vonnie.xyz/web-v2/dist:/srv/vonnie-xyz:ro

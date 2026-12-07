@@ -62,13 +62,13 @@ describe('portfolio content model', () => {
     expect(siteData.posts.some((post) => post.slug === 'codex-router-eight-prs-retrospective')).toBe(true);
   });
 
-  it('provides six complete onsite article summaries', () => {
+  it('provides 20 complete onsite markdown articles', () => {
     const summaries = siteData.posts.filter((post) => post.slug);
-    expect(summaries.length).toBeGreaterThanOrEqual(6);
+    expect(summaries.length).toBeGreaterThanOrEqual(20);
     expect(new Set(summaries.map((post) => post.slug)).size).toBe(summaries.length);
     for (const post of summaries) {
       expect(post.takeaways?.length).toBeGreaterThanOrEqual(3);
-      expect(post.sections?.length).toBeGreaterThanOrEqual(2);
+      expect(post.content?.length ?? 0).toBeGreaterThan(200);
       expect(() => new URL(post.sourceUrl)).not.toThrow();
       expect(post.relatedProjectSlugs ?? []).not.toContain('qingqing');
     }

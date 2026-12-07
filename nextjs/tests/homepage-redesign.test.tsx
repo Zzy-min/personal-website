@@ -86,11 +86,11 @@ describe('homepage redesign plan', () => {
     const card = cardHeading.closest('article');
 
     expect(card).not.toBeNull();
-    expect(within(card!).getByRole('link', { name: '源码' })).toHaveAttribute(
+    expect(within(card!).getByRole('link', { name: '源码 ↗' })).toHaveAttribute(
       'href',
       supportingProject!.githubUrl
     );
-    expect(within(card!).getByRole('link', { name: '项目链接' })).toHaveAttribute(
+    expect(within(card!).getByRole('link', { name: '项目链接 ↗' })).toHaveAttribute(
       'href',
       supportingProject!.demoUrl
     );
@@ -104,10 +104,12 @@ describe('homepage redesign plan', () => {
       '首页',
       '项目',
       '博客',
-      '时间线',
+      'Now',
       '简历',
     ]);
     expect(within(navigation).queryByRole('link', { name: '关于我' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '快捷搜索' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /切换到.*主题/ })).toBeInTheDocument();
   });
 
   test('static export navigation avoids next/link imports', () => {

@@ -4,6 +4,8 @@ nextjs/output/
 tmp/
 .DS_Store
 Thumbs.db
+nextjs/acceptance-*.png
+nextjs/release-latest.tar.gz
 nextjs/.lighthouseci/
 nextjs/playwright-report/
 nextjs/test-results/

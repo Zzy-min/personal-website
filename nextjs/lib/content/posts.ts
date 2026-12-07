@@ -1,7 +1,12 @@
+import { onsiteMarkdownPosts } from '@/lib/content/generated-onsite-posts';
 import { sourceData } from '@/lib/content/source';
-import { onsiteSummaries } from '@/lib/content/summaries';
 
-// A site summary and its original article share one list entry.
-const summarizedSources = new Set(onsiteSummaries.map((post) => post.sourceUrl));
-export const posts = [...onsiteSummaries, ...sourceData.posts.filter((post) => !summarizedSources.has(post.sourceUrl))];
+// A site full-text essay and its original CSDN entry share one list entry.
+const onsiteSources = new Set(onsiteMarkdownPosts.map((post) => post.sourceUrl));
+export const posts = [
+  ...onsiteMarkdownPosts,
+  ...sourceData.posts.filter((post) => !onsiteSources.has(post.sourceUrl)),
+];
 export const featuredPosts = posts.filter((post) => post.featured);
+export const onsitePosts = posts.filter((post) => Boolean(post.slug));
+export const externalArchivePosts = posts.filter((post) => !post.slug);

@@ -3,5 +3,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "nextjs/out",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "personal-website-beige-omega.vercel.app"
+        }
+      ],
+      "destination": "https://qling.it.com/:path*",
+      "permanent": true
+    }
+  ]
 }

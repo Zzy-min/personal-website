@@ -115,6 +115,8 @@ export interface Post {
   takeaways?: string[];
   relatedProjectSlugs?: string[];
   sections?: Array<{ heading: string; body: string }>;
+  content?: string;
+  readingMinutes?: number;
 }
 
 export interface TimelineItem {
@@ -777,7 +779,7 @@ export const sourceData: SiteConfig = {
     { label: "首页", href: "/" },
     { label: "项目", href: "/projects" },
     { label: "博客", href: "/blog" },
-    { label: "时间线", href: "/timeline" },
+    { label: "Now", href: "/now" },
     { label: "简历", href: "/resume" }
   ],
   socials: [

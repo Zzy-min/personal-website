@@ -86,6 +86,8 @@ describe('content page redesign plan', () => {
 
     expect(archivePost).toBeDefined();
 
+    fireEvent.click(screen.getByRole('tab', { name: /早期 CSDN 归档/ }));
+
     const cardHeading = screen.getByRole('heading', { name: archivePost!.title });
     const card = cardHeading.closest('article');
 

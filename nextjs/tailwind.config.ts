@@ -9,16 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#fafaf9",
-        surface: "#ffffff",
-        "surface-muted": "#f5f5f4",
-        panel: "#ffffff",
-        "panel-soft": "#fdfdfc",
-        text: "#09090b",
-        muted: "#52525b",
-        "muted-light": "#71717a",
-        line: "#e4e4e7",
-        "line-dark": "#d4d4d8",
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        "surface-muted": "var(--surface-muted)",
+        panel: "var(--surface)",
+        "panel-soft": "var(--surface-muted)",
+        text: "var(--text)",
+        muted: "var(--muted)",
+        "muted-light": "var(--muted-light)",
+        line: "var(--line)",
+        "line-dark": "var(--line-dark)",
         paper: {
           DEFAULT: "#f4f4f5",
           soft: "#fafafa",

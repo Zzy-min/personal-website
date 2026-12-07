@@ -53,7 +53,7 @@ test('recruiter-facing profile keeps the honest skill boundary and current conta
     { label: '首页', href: '/' },
     { label: '项目', href: '/projects' },
     { label: '博客', href: '/blog' },
-    { label: '时间线', href: '/timeline' },
+    { label: 'Now', href: '/now' },
     { label: '简历', href: '/resume' }
   ]);
 });
@@ -71,11 +71,12 @@ test('CSDN articles have unique source links and preserve public metadata', () =
     publishedAt: '2026-07-24',
     slug: 'mysql-stage-one',
   });
-  expect(externalPosts[0]).toMatchObject({
+  expect(siteData.posts.find((post) => post.sourceUrl.endsWith('/163137819'))).toMatchObject({
     title: '网络基础一次理清：IP、端口、套接字与 TCP/UDP',
     publishedAt: '2026-07-23',
-    sourceUrl: 'https://blog.csdn.net/Zzydzyg0618/article/details/163137819'
+    slug: 'network-basics-ip-port-socket',
   });
+  expect(externalPosts.length).toBeGreaterThanOrEqual(30);
 });
 
 test('all featured projects describe responsibilities, follow priority order, and exclude qingqing', () => {

@@ -84,8 +84,13 @@ export default function RootLayout({
     },
   ];
   return (
-    <html lang="zh-CN" data-theme="paper">
+    <html lang="zh-CN" data-theme="paper" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('qling-theme');if(t==='ink'||t==='paper'){document.documentElement.dataset.theme=t;}}catch(e){}`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
           type="application/ld+json"

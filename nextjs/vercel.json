@@ -3,5 +3,18 @@
   "outputDirectory": "out",
   "framework": "nextjs",
   "installCommand": "npm install",
-  "regions": ["hkg1"]
+  "regions": ["hkg1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "personal-website-beige-omega.vercel.app"
+        }
+      ],
+      "destination": "https://qling.it.com/:path*",
+      "permanent": true
+    }
+  ]
 }

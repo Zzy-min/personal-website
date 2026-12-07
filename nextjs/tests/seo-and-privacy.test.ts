@@ -31,7 +31,15 @@ describe('SEO endpoints', () => {
     ]) {
       expect(urls).toContain(`https://qling.it.com${route}`);
     }
+    expect(urls).toContain('https://qling.it.com/blog/qling-v2-hardening-and-eval/');
+    expect(urls).toContain('https://qling.it.com/blog/network-basics-ip-port-socket/');
     expect(urls).not.toContain('https://qling.it.com/projects/qingqing/');
+  });
+
+  it('keeps nextjs root free of tracked acceptance screenshots and release archives', () => {
+    const rootNames = fs.readdirSync(path.resolve(process.cwd()));
+    expect(rootNames.some((name) => name.startsWith('acceptance-') && name.endsWith('.png'))).toBe(false);
+    expect(rootNames).not.toContain('release-latest.tar.gz');
   });
 
   it('provides an installable site manifest', () => {
