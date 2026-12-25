@@ -35,7 +35,7 @@ export function ContactActions({
         <button
           type="button"
           onClick={() => handleCopy(secondaryEmail)}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-emerald-900/25 bg-[#eef5f0] px-4 py-2 font-mono text-xs font-semibold text-[#285943] transition-colors hover:bg-[#e1efe6]"
+          className="inline-flex min-h-10 items-center gap-2 rounded-button border border-accent bg-accent-soft px-4 py-2 font-mono text-xs font-semibold text-accent transition-colors hover:opacity-90"
           aria-label={`复制邮箱 ${secondaryEmail}`}
         >
           {copiedEmail === secondaryEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
@@ -45,7 +45,7 @@ export function ContactActions({
       <button
         type="button"
         onClick={() => handleCopy(primaryEmail)}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 font-mono text-xs font-semibold text-text transition-colors hover:border-line-dark hover:bg-surface-muted"
+        className="inline-flex min-h-10 items-center gap-2 rounded-button border border-line-dark bg-surface px-4 py-2 font-mono text-xs font-medium text-text transition-colors hover:border-text hover:bg-surface-muted"
         aria-label={`复制邮箱 ${primaryEmail}`}
       >
         {copiedEmail === primaryEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}

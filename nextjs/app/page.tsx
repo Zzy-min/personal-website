@@ -49,20 +49,25 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
+      {/* Act I — Foyer */}
       <Hero />
 
+      {/* Act II — Main Exhibition */}
       <section data-home-section="projects" className="home-section mx-auto max-w-6xl px-4">
         <div className="section-heading">
           <div>
             <p className="section-kicker">01 / PROJECTS</p>
             <h2>精选项目</h2>
           </div>
-          <SiteLink href="/projects" className="text-link">全部项目 <span aria-hidden="true">↗</span></SiteLink>
+          <SiteLink href="/projects" className="text-link">
+            全部项目 <span aria-hidden="true">↗</span>
+          </SiteLink>
         </div>
 
-        {/* Layer 01: Flagship Products — Full-width 16:7 Visual Stage + 3-column Narrative Strip */}
+        {/* Hall 01: Flagship Products — Archival Mat Plate + Asymmetrical 2-Column Swiss Plaque */}
         <div className="project-list">
           {flagshipProjects.map((project, index) => {
+            const num = String(index + 1).padStart(2, "0");
             const slides: VisualSlide[] = [];
             if (project.architecture) {
               slides.push({
@@ -82,70 +87,83 @@ export default function HomePage() {
             return (
               <article key={project.title} className="project-row group">
                 <ProjectVisualStage
+                  catalogCode={`FIG. ${num}`}
                   slides={slides}
                   caption={`${project.title} · 系统架构与工程验证`}
                 />
 
-                <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1.25fr_0.9fr] lg:items-start">
+                <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-start">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#285943]">
-                        {String(index + 1).padStart(2, "0")} · {project.tier ?? "核心代表作"}
+                    <div className="flex flex-wrap items-baseline gap-3">
+                      <span className="font-serif text-2xl text-muted-light tabular-num">
+                        {num}
                       </span>
+                      <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-accent">
+                        {project.tier ?? "核心代表作"}
+                      </span>
+                      <span className="text-line-dark" aria-hidden="true">·</span>
                       <span className="project-status">{project.status}</span>
                     </div>
-                    <h3 className="mt-2.5 text-2xl font-bold text-text transition-colors group-hover:text-[#285943] md:text-3xl">
+
+                    <h3 className="mt-3 font-serif text-2xl font-bold text-text transition-colors group-hover:text-accent md:text-3xl">
                       {project.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{project.summary}</p>
+                    <p className="mt-3 max-w-[54ch] text-sm leading-7 text-muted md:text-[0.95rem]">
+                      {project.summary}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-text">
+                      <SiteLink
+                        href={`/projects/${project.slug}`}
+                        className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                      >
+                        查看案例
+                      </SiteLink>
+                      <SiteLink
+                        href={project.githubUrl}
+                        external
+                        className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                      >
+                        源码 ↗
+                      </SiteLink>
+                      <SiteLink
+                        href={project.demoUrl}
+                        external
+                        className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                      >
+                        项目链接 ↗
+                      </SiteLink>
+                    </div>
                   </div>
 
-                  <div>
-                    <div className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted">
+                  <div className="lg:pt-1">
+                    <div className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-light">
                       核心工程亮点
                     </div>
-                    <ul className="mt-2.5 space-y-2.5">
+                    <ul className="mt-3 divide-y divide-line border-y border-line">
                       {project.highlights.slice(0, 2).map((highlight) => (
                         <li
                           key={highlight}
-                          className="border-l-2 border-[#285943]/40 pl-3 text-sm leading-relaxed text-text"
+                          className="py-3.5 text-sm leading-relaxed text-text"
                         >
                           {highlight}
                         </li>
                       ))}
                     </ul>
-                  </div>
 
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      {project.deliverables && project.deliverables.length > 0 && (
-                        <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} 交付证据`}>
-                          {project.deliverables.map((badge) => (
-                            <li
-                              key={badge}
-                              className="rounded-md border border-emerald-900/20 bg-[#eef5f0] px-2.5 py-0.5 font-mono text-xs font-medium text-[#285943]"
-                            >
-                              {badge}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <ul className="tag-list mt-3" aria-label={`${project.title} 技术标签`}>
-                        {project.stack.slice(0, 5).map((item) => <li key={item}>{item}</li>)}
-                      </ul>
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-line pt-4 text-sm font-semibold text-text">
-                      <SiteLink href={`/projects/${project.slug}`} className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
-                        查看案例
-                      </SiteLink>
-                      <SiteLink href={project.githubUrl} external className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
-                        源码 ↗
-                      </SiteLink>
-                      <SiteLink href={project.demoUrl} external className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
-                        项目链接 ↗
-                      </SiteLink>
-                    </div>
+                    {project.deliverables && project.deliverables.length > 0 && (
+                      <p
+                        className="mt-4 font-mono text-xs text-accent"
+                        aria-label={`${project.title} 交付证据`}
+                      >
+                        {project.deliverables.join("  ·  ")}
+                      </p>
+                    )}
+                    <ul className="tag-list mt-2.5" aria-label={`${project.title} 技术标签`}>
+                      {project.stack.slice(0, 5).map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </article>
@@ -153,49 +171,69 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* Layer 02: Open-Source Contribution Ledger (codex-router) */}
+        {/* Hall 02: Open-Source Contribution Ledger — Borderless Hairline Spread */}
         {ossProject && (
           <article
             data-project-layer="oss-ledger"
-            className="mt-10 rounded-xl border border-line bg-surface p-6 md:p-8"
+            className="mt-14 border-b border-line pb-14 md:mt-16 md:pb-16"
           >
-            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:items-start">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#285943]">
-                    03 · {ossProject.tier ?? "重点开源维护"}
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="font-serif text-2xl text-muted-light tabular-num">
+                    03
                   </span>
-                  <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#285943]">
-                    3.9k+★ · 8 PRs 已合入
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-accent">
+                    {ossProject.tier ?? "重点开源维护"}
                   </span>
                 </div>
-                <h3 className="mt-3 text-2xl font-bold text-text md:text-3xl">{ossProject.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{ossProject.summary}</p>
+                <h3 className="mt-3 font-serif text-2xl font-bold text-text md:text-3xl">
+                  {ossProject.title}
+                </h3>
+                <p className="mt-2 font-mono text-xs text-accent">
+                  3.9k+ Stars  ·  8 个核心 PR 已合入
+                </p>
+                <p className="mt-4 text-sm leading-7 text-muted">
+                  {ossProject.summary}
+                </p>
                 <ul className="tag-list mt-4" aria-label={`${ossProject.title} 技术标签`}>
-                  {ossProject.stack.map((item) => <li key={item}>{item}</li>)}
+                  {ossProject.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
-                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-4 text-sm font-semibold text-text">
-                  <SiteLink href={`/projects/${ossProject.slug}`} className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
+                <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-text">
+                  <SiteLink
+                    href={`/projects/${ossProject.slug}`}
+                    className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                  >
                     查看案例与架构
                   </SiteLink>
-                  <SiteLink href={ossProject.githubUrl} external className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
+                  <SiteLink
+                    href={ossProject.githubUrl}
+                    external
+                    className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                  >
                     上游仓库 ↗
                   </SiteLink>
-                  <SiteLink href={ossProject.demoUrl} external className="border-b border-line-dark pb-0.5 hover:border-[#285943] hover:text-[#285943]">
+                  <SiteLink
+                    href={ossProject.demoUrl}
+                    external
+                    className="border-b border-line-dark pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                  >
                     独立模块 ↗
                   </SiteLink>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-line bg-surface-muted/40 p-4 md:p-5">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-muted">
-                    已合并 PR 贡献账本（Merged PRs）
+              <div>
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b border-line-dark pb-2.5">
+                  <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted-light">
+                    已合并 PR 贡献账本
                   </span>
                   <SiteLink
                     href="https://github.com/duolahypercho/codex-router/pulls?q=is%3Apr+author%3AZzy-min+is%3Amerged"
                     external
-                    className="font-mono text-xs font-semibold text-[#285943] hover:underline underline-offset-4"
+                    className="font-mono text-xs font-medium text-accent hover:underline underline-offset-4"
                   >
                     全部 8 个 PR ↗
                   </SiteLink>
@@ -206,15 +244,20 @@ export default function HomePage() {
                       <SiteLink
                         href={pr.url}
                         external
-                        className="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[#285943]"
+                        className="group flex items-baseline justify-between gap-3 py-3 text-sm transition-colors hover:text-accent"
                       >
-                        <span className="flex min-w-0 items-baseline gap-2.5">
-                          <span className="shrink-0 font-mono text-xs font-bold text-[#285943]">
+                        <span className="flex min-w-0 items-baseline gap-3">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-accent tabular-num">
                             {pr.id}
                           </span>
-                          <span className="text-text group-hover:text-[#285943]">{pr.title}</span>
+                          <span className="text-text transition-colors group-hover:text-accent">
+                            {pr.title}
+                          </span>
                         </span>
-                        <span className="shrink-0 font-mono text-xs text-muted group-hover:text-[#285943]" aria-hidden="true">
+                        <span
+                          className="shrink-0 font-mono text-xs text-muted-light transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                          aria-hidden="true"
+                        >
                           ↗
                         </span>
                       </SiteLink>
@@ -226,41 +269,60 @@ export default function HomePage() {
           </article>
         )}
 
-        {/* Layer 03: Production & Multi-Platform 3-Column Grid */}
+        {/* Hall 03: Production & Multi-Platform 3-Column Hairline Catalog */}
         {matrixProjects.length > 0 && (
-          <div className="mt-12" data-project-layer="production-grid">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          <div className="mt-14" data-project-layer="production-grid">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted-light tabular-num">
                 04 — 06 / 线上生产系统与多端工程实践
               </p>
-              <span className="font-mono text-xs text-muted">点击查看完整架构与验收证据</span>
+              <span className="font-mono text-xs text-muted-light">
+                点击查看完整架构与验收证据
+              </span>
             </div>
-            <div className="grid gap-8 border-t border-line pt-6 md:grid-cols-3">
+            <div className="grid gap-10 md:grid-cols-3 md:gap-8">
               {matrixProjects.map((project, idx) => {
                 const isLive = project.slug === "xiangqi-arena";
                 return (
-                  <article key={project.title} className="group flex flex-col justify-between border-t-2 border-line pt-4 transition-colors hover:border-[#285943]">
+                  <article
+                    key={project.title}
+                    className="group flex flex-col justify-between border-t border-line pt-5 transition-colors hover:border-accent"
+                  >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-[#285943]">{String(idx + 4).padStart(2, "0")}</span>
+                        <span className="font-serif text-lg text-muted-light tabular-num">
+                          {String(idx + 4).padStart(2, "0")}
+                        </span>
                         <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] text-muted">
                           <span
-                            className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-emerald-600" : "bg-blue-600"}`}
+                            className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-accent" : "bg-muted-light"}`}
                             aria-hidden="true"
                           />
                           {project.status}
                         </span>
                       </div>
-                      <h3 className="mt-2 text-xl font-bold text-text group-hover:text-[#285943]">{project.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-                      <ul className="tag-list mt-3" aria-label={`${project.title} 技术标签`}>
-                        {project.stack.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
+                      <h3 className="mt-3 font-serif text-xl font-bold text-text transition-colors group-hover:text-accent">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                        {project.summary}
+                      </p>
+                      <ul className="tag-list mt-3.5" aria-label={`${project.title} 技术标签`}>
+                        {project.stack.slice(0, 4).map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
                       </ul>
                     </div>
-                    <div className="mt-5 flex flex-wrap gap-4 border-t border-line pt-3 text-xs font-semibold text-text">
-                      <SiteLink href={`/projects/${project.slug}`} className="hover:text-[#285943]">查看案例</SiteLink>
-                      <SiteLink href={project.githubUrl} external className="hover:text-[#285943]">源码 ↗</SiteLink>
-                      <SiteLink href={project.demoUrl} external className="hover:text-[#285943]">项目链接 ↗</SiteLink>
+                    <div className="mt-6 flex flex-wrap gap-4 border-t border-line pt-3.5 text-xs font-medium text-text">
+                      <SiteLink href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
+                        查看案例
+                      </SiteLink>
+                      <SiteLink href={project.githubUrl} external className="transition-colors hover:text-accent">
+                        源码 ↗
+                      </SiteLink>
+                      <SiteLink href={project.demoUrl} external className="transition-colors hover:text-accent">
+                        项目链接 ↗
+                      </SiteLink>
                     </div>
                   </article>
                 );
@@ -270,13 +332,16 @@ export default function HomePage() {
         )}
       </section>
 
+      {/* Act III — Reading Room */}
       <section data-home-section="writing" className="home-section mx-auto max-w-6xl px-4">
         <div className="section-heading">
           <div>
             <p className="section-kicker">02 / WRITING</p>
             <h2>最近文章</h2>
           </div>
-          <SiteLink href="/blog" className="text-link">全部 {siteData.posts.length} 篇文章 <span aria-hidden="true">↗</span></SiteLink>
+          <SiteLink href="/blog" className="text-link">
+            全部 {siteData.posts.length} 篇文章 <span aria-hidden="true">↗</span>
+          </SiteLink>
         </div>
 
         <div className="article-list">
@@ -284,13 +349,13 @@ export default function HomePage() {
             <article key={post.sourceUrl} className="article-row group">
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
               <div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-baseline gap-2.5">
                   <h3>
                     <SiteLink href={post.sourceUrl} external>
                       {post.title}
                     </SiteLink>
                   </h3>
-                  <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-[#285943]">
+                  <span className="font-mono text-[0.7rem] text-accent">
                     CSDN ↗
                   </span>
                 </div>
@@ -302,7 +367,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-home-section="contact" className="home-section mx-auto max-w-6xl px-4 pb-20 md:pb-28">
+      {/* Act IV — Colophon / Contact */}
+      <section data-home-section="contact" className="home-section mx-auto max-w-6xl px-4 pb-24 md:pb-32">
         <div className="contact-block">
           <p className="section-kicker">03 / CONTACT</p>
           <h2>如果我的项目与你正在做的事情有关，欢迎联系我。</h2>

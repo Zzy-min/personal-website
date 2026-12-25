@@ -25,34 +25,41 @@ export function HeroContactBar({ email, githubUrl, blogUrl }: HeroContactBarProp
 
   return (
     <div
-      className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted"
+      className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted"
       aria-label="快捷联系方式"
     >
       <button
         type="button"
         onClick={handleCopy}
         aria-label={`一键复制联系邮箱 ${email}`}
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-emerald-900/20 bg-[#eef5f0] px-3 py-1 font-mono text-xs font-semibold text-[#285943] transition-colors hover:bg-[#e1efe6]"
+        className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-3 py-1 font-mono text-xs font-medium transition-colors ${
+          copied
+            ? "border-accent bg-accent-soft text-accent"
+            : "border-line-dark bg-surface text-text hover:border-accent hover:text-accent"
+        }`}
       >
         {copied ? <Check size={13} aria-hidden="true" /> : <Mail size={13} aria-hidden="true" />}
         <span>{copied ? "已复制邮箱" : email}</span>
-        {!copied && <Copy size={12} className="opacity-70" aria-hidden="true" />}
+        {!copied && <Copy size={12} className="opacity-60" aria-hidden="true" />}
       </button>
-      <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
-      <SiteLink
-        href={githubUrl}
-        external
-        className="inline-flex min-h-8 items-center font-mono font-medium text-muted transition-colors hover:text-text"
-      >
-        GitHub ↗
-      </SiteLink>
-      <SiteLink
-        href={blogUrl}
-        external
-        className="inline-flex min-h-8 items-center font-mono font-medium text-muted transition-colors hover:text-text"
-      >
-        CSDN ↗
-      </SiteLink>
+      <span className="hidden text-line-dark sm:inline" aria-hidden="true">·</span>
+      <span className="inline-flex items-center gap-3 whitespace-nowrap">
+        <SiteLink
+          href={githubUrl}
+          external
+          className="inline-flex min-h-8 items-center font-mono text-xs text-muted transition-colors hover:text-accent"
+        >
+          GitHub ↗
+        </SiteLink>
+        <span className="text-line-dark" aria-hidden="true">·</span>
+        <SiteLink
+          href={blogUrl}
+          external
+          className="inline-flex min-h-8 items-center font-mono text-xs text-muted transition-colors hover:text-accent"
+        >
+          CSDN ↗
+        </SiteLink>
+      </span>
     </div>
   );
 }

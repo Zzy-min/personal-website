@@ -10,11 +10,16 @@ export function Hero() {
     `${siteData.profile.email.user}@${siteData.profile.email.domain}`;
 
   return (
-    <section data-home-section="hero" className="hero-field mx-auto max-w-6xl px-4 pb-12 pt-10 md:pb-16 md:pt-14">
+    <section
+      data-home-section="hero"
+      className="hero-field mx-auto max-w-6xl px-4 pb-16 pt-12 md:pb-24 md:pt-20"
+    >
       <div className="max-w-4xl">
         <div className="availability">
           <span aria-hidden="true" />
-          正在寻找 AI Agent 开发实习机会 · 软件工程本科（大二）
+          <p className="m-0">
+            正在寻找 AI Agent 开发实习机会 · <span className="whitespace-nowrap">软件工程本科（大二）</span>
+          </p>
         </div>
 
         <h1 className="hero-title" aria-label={siteData.profile.headline}>
@@ -44,24 +49,38 @@ export function Hero() {
       </div>
 
       <dl
-        className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-14 grid gap-6 border-t border-line pt-7 sm:grid-cols-2 lg:grid-cols-4"
         aria-label="核心背景与工程摘要"
       >
         <div>
-          <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted">教育与荣誉</dt>
-          <dd className="mt-1.5 text-sm font-semibold text-text">郑州轻工业大学 · 蓝桥杯 Java 省赛二等奖</dd>
+          <dt className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-light">
+            教育与荣誉
+          </dt>
+          <dd className="mt-1.5 text-sm font-medium text-text">
+            郑州轻工业大学 · 蓝桥杯 Java 省赛二等奖
+          </dd>
         </div>
         <div>
-          <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted">核心方向</dt>
-          <dd className="mt-1.5 text-sm font-semibold text-text">AI Agent 工具链 · 多模型路由 · 全栈交付</dd>
+          <dt className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-light">
+            核心方向
+          </dt>
+          <dd className="mt-1.5 text-sm font-medium text-text">
+            AI Agent 工具链 · 多模型路由 · 全栈交付
+          </dd>
         </div>
         <div>
-          <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted">主力语言</dt>
-          <dd className="mt-1.5 font-mono text-sm font-semibold text-text">Java · Python · TypeScript · C</dd>
+          <dt className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-light">
+            主力语言
+          </dt>
+          <dd className="mt-1.5 font-mono text-sm text-text">
+            Java · Python · TypeScript · C
+          </dd>
         </div>
         <div>
-          <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted">公开沉淀</dt>
-          <dd className="mt-1.5 text-sm font-semibold text-text">
+          <dt className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-light">
+            公开沉淀
+          </dt>
+          <dd className="mt-1.5 text-sm font-medium text-text tabular-num">
             {siteData.projects.filter((p) => p.featured).length} 个精选项目 · {postMetric} 篇技术文章
           </dd>
         </div>

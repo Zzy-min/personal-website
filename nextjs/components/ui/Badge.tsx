@@ -10,10 +10,10 @@ export function Badge({ children, variant = "default", className }: BadgeProps) 
   return (
     <span
       className={cn(
-        "inline-flex min-h-7 items-center rounded-badge border px-3 py-1 font-mono text-[0.72rem] font-semibold uppercase leading-none tracking-[0.14em] transition-colors shadow-subtle",
+        "inline-flex min-h-6 items-center rounded-md border px-2.5 py-0.5 font-mono text-[0.7rem] font-medium uppercase leading-none tracking-[0.14em] transition-colors",
         variant === "outline"
-          ? "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400"
-          : "border-zinc-300 bg-zinc-100 text-zinc-900",
+          ? "border-line bg-transparent text-muted hover:border-line-dark hover:text-text"
+          : "border-line bg-surface-muted text-muted",
         className
       )}
     >

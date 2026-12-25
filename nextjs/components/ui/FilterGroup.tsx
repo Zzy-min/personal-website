@@ -41,10 +41,10 @@ export function FilterGroup({
 
   const pillClassName = (isActive: boolean) =>
     cn(
-      "min-h-10 rounded-button border px-4 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-px transition-all duration-180",
+      "min-h-9 rounded-button border px-3.5 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-px transition-colors duration-180",
       isActive
-        ? "border-zinc-900 bg-zinc-900 text-white shadow-card"
-        : "border-zinc-300 bg-white text-zinc-800 shadow-subtle hover:border-zinc-500 hover:bg-zinc-50 hover:text-black"
+        ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+        : "border-line bg-transparent text-muted hover:border-line-dark hover:text-text"
     );
 
   return (

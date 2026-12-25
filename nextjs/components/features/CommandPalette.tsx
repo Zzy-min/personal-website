@@ -296,7 +296,7 @@ export function CommandPalette() {
                   className="w-full bg-transparent text-sm text-text outline-none placeholder:text-muted"
                 />
                 {notice && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-[#285943]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-accent bg-accent-soft px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-accent">
                     <Check size={12} aria-hidden="true" />
                     {notice}
                   </span>
@@ -330,7 +330,7 @@ export function CommandPalette() {
                           onSelect={() => {
                             void executeItem(item);
                           }}
-                          className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-text transition-colors data-[selected=true]:bg-surface-muted data-[selected=true]:text-[#285943]"
+                          className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-text transition-colors data-[selected=true]:bg-surface-muted data-[selected=true]:text-accent"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             {renderIcon(item)}
@@ -353,7 +353,7 @@ export function CommandPalette() {
                 )}
               </Command.List>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-muted/50 px-4 py-2 font-mono text-[0.7rem] text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface-muted px-4 py-2 font-mono text-[0.7rem] text-muted">
                 <span>↑↓ 选择 · ↵ 执行 · Esc 关闭</span>
                 <span>已索引 {allItems.length} 项（含全部项目、{siteData.posts.length} 篇 CSDN 博客与时间线）</span>
               </div>

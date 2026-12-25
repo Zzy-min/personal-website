@@ -73,7 +73,7 @@ export default function BlogPage() {
             <SiteLink
               href={siteData.site.blog}
               external
-              className="font-mono text-xs font-semibold text-[#285943] hover:underline underline-offset-4"
+              className="font-mono text-xs font-medium text-accent hover:underline underline-offset-4"
             >
               CSDN 博客主页 ↗
             </SiteLink>
@@ -84,36 +84,36 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div className="mt-10 border-t border-line pt-6">
+        <div className="mt-12 border-t border-line pt-7">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-muted">
+            <h2 className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted-light">
               精选文章
             </h2>
-            <span className="font-mono text-xs text-muted">点击直达 CSDN 原文</span>
+            <span className="font-mono text-xs text-muted-light">点击直达 CSDN 原文</span>
           </div>
           <div className="divide-y divide-line border-b border-line">
             {featuredPosts.map((post) => (
               <article
                 key={post.sourceUrl}
-                className="group grid gap-3 py-5 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:items-start md:gap-6"
+                className="group grid gap-3 py-6 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:items-start md:gap-6"
               >
-                <div className="font-mono text-xs text-muted pt-1">
+                <div className="pt-1 font-mono text-xs text-muted-light tabular-num">
                   {formatDate(post.publishedAt)}
                 </div>
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-bold leading-snug text-text group-hover:text-[#285943]">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h3 className="font-serif text-lg font-bold leading-snug text-text transition-colors group-hover:text-accent md:text-xl">
                       <SiteLink href={post.sourceUrl} external>
                         {post.title}
                       </SiteLink>
                     </h3>
-                    <span className="rounded-full border border-emerald-900/20 bg-[#eef5f0] px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-[#285943]">
+                    <span className="font-mono text-[0.7rem] text-accent">
                       CSDN ↗
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{post.summary}</p>
                   {post.featuredReason && (
-                    <p className="mt-2 border-l-2 border-[#285943]/45 pl-3 text-xs leading-relaxed text-muted">
+                    <p className="mt-2.5 border-l border-accent pl-3 text-xs leading-relaxed text-muted">
                       {post.featuredReason}
                     </p>
                   )}
@@ -129,18 +129,23 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 max-w-6xl md:mt-20">
+      <section className="mx-auto mt-16 max-w-6xl md:mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <Badge variant="outline">全部文章</Badge>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-text md:text-4xl">
+            <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-text md:text-4xl">
               写作索引（{filteredPosts.length} / {siteData.posts.length} 篇）
             </h2>
           </div>
         </div>
 
         <div className="relative mt-7">
-          <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18} strokeWidth={2} />
+          <Search
+            aria-hidden="true"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-light"
+            size={18}
+            strokeWidth={2}
+          />
           <input
             type="text"
             placeholder="搜索文章（支持空格分隔多关键词，如：Java 线程、MySQL 约束）..."
@@ -159,43 +164,40 @@ export default function BlogPage() {
           lessLabel="收起标签"
         />
 
-        <div className="mt-10 space-y-10">
+        <div className="mt-12 space-y-12">
           {groupedByYear.length > 0 ? (
             groupedByYear.map(([year, yearPosts]) => (
               <div key={year}>
-                <div className="mb-1 flex items-baseline justify-between border-b-2 border-text pb-2">
-                  <h3 className="font-mono text-lg font-bold text-text">{year}</h3>
-                  <span className="font-mono text-xs text-muted">{yearPosts.length} 篇</span>
+                <div className="mb-1 flex items-baseline justify-between border-b border-line-dark pb-2.5">
+                  <h3 className="font-serif text-xl font-bold text-text tabular-num">{year}</h3>
+                  <span className="font-mono text-xs text-muted-light tabular-num">{yearPosts.length} 篇</span>
                 </div>
                 <div className="divide-y divide-line">
                   {yearPosts.map((post) => (
                     <article
                       key={post.sourceUrl}
-                      className="group flex flex-col justify-between gap-2 py-3.5 transition-colors md:flex-row md:items-center"
+                      className="group flex flex-col justify-between gap-2 py-4 transition-colors md:flex-row md:items-center"
                     >
                       <div className="min-w-0 flex-1 pr-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="text-base font-semibold text-text group-hover:text-[#285943]">
+                        <div className="flex flex-wrap items-baseline gap-2.5">
+                          <h4 className="font-sans text-base font-medium text-text transition-colors group-hover:text-accent">
                             <SiteLink href={post.sourceUrl} external>
                               {post.title}
                             </SiteLink>
                           </h4>
-                          {post.tags.slice(0, 2).map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[0.68rem] text-muted"
-                            >
-                              {tag}
-                            </span>
-                          ))}
+                          <span className="font-mono text-[0.7rem] text-muted-light">
+                            {post.tags.slice(0, 2).join(" · ")}
+                          </span>
                         </div>
                       </div>
                       <div className="flex flex-shrink-0 items-center gap-4">
-                        <span className="font-mono text-xs text-muted">{formatDate(post.publishedAt)}</span>
+                        <span className="font-mono text-xs text-muted-light tabular-num">
+                          {formatDate(post.publishedAt)}
+                        </span>
                         <SiteLink
                           href={post.sourceUrl}
                           external
-                          className="font-mono text-xs font-semibold text-[#285943] hover:underline underline-offset-4"
+                          className="font-mono text-xs font-medium text-accent hover:underline underline-offset-4"
                         >
                           CSDN ↗
                         </SiteLink>
@@ -206,9 +208,9 @@ export default function BlogPage() {
               </div>
             ))
           ) : (
-            <article className="border-t border-line py-10 text-center">
-              <h3 className="text-2xl font-bold text-text">没有找到相关文章</h3>
-              <p className="mt-3 text-muted max-w-md mx-auto">
+            <article className="border-t border-line py-12 text-center">
+              <h3 className="font-serif text-2xl font-bold text-text">没有找到相关文章</h3>
+              <p className="mx-auto mt-3 max-w-md text-muted">
                 可以换一个关键词，或者直接浏览精选文章了解我的主要输出方向。
               </p>
             </article>
